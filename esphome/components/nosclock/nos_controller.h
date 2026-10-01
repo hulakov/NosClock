@@ -5,6 +5,7 @@
 #include "esphome/components/output/float_output.h"
 #include "esphome/components/light/light_state.h"
 
+
 #include "nos_effect.h"
 #include "effect_solid.h"
 #include "effect_digit_sync.h"
@@ -46,6 +47,7 @@ class NosController : public esphome::PollingComponent {
    void set_clock_enabled(bool enabled) { m_clock_enabled = enabled; }
    bool is_clock_enabled() const { return m_clock_enabled; }
    void toggle_clock() { m_clock_enabled = !m_clock_enabled; }
+
 
  private:
    INosEffect &resolve_effect(const std::string &effect_name);
