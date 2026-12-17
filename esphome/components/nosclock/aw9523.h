@@ -10,7 +10,7 @@ class Aw9523 {
   void set_dot_color(int dot_index, esphome::Color color);
 
  private:
-  void write_reg(uint8_t reg, uint8_t value);
+  bool write_reg(uint8_t reg, uint8_t value);
 
   esphome::i2c::I2CBus *m_bus = nullptr;
   esphome::Color m_last_colors[4];
