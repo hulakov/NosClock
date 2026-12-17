@@ -1,0 +1,9 @@
+(version 1)
+
+# IN-12 footprint: the dotted outline (0.254 mm) is the tube body and other
+# parts may sit under it; the solid contour (0.15 mm) 1 mm around the pins
+# must stay clear, so only the dotted lines are exempt.
+(rule "Dotted IN-12 outline may overlap"
+	(constraint silk_clearance (min 0mm))
+	(severity ignore)
+	(condition "(A.memberOfFootprint('NX*') && A.Line_Width == 0.254mm) || (B.memberOfFootprint('NX*') && B.Line_Width == 0.254mm)"))
