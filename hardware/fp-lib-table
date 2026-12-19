@@ -1,8 +1,6 @@
 (fp_lib_table
 	(version 7)
 	(lib (name "nixies-us") (type "Legacy") (uri "${KIPRJMOD}/3rdparty/Eagle-and-KiCAD-Nixie-Libs/nixies-us.mod") (options "") (descr ""))
-	(lib (name "nixiemisc") (type "Legacy") (uri "${KIPRJMOD}/3rdparty/Eagle-and-KiCAD-Nixie-Libs/nixiemisc.mod") (options "") (descr ""))
-	(lib (name "mynixies") (type "Legacy") (uri "${KIPRJMOD}/3rdparty/Eagle-and-KiCAD-Nixie-Libs/mynixies.mod") (options "") (descr ""))
 	(lib (name "NosDisplay")(type "KiCad")(uri "${NOSLIB_DIR}/NosDisplay.pretty")(options "")(descr ""))
 	(lib (name "NosInputOutput")(type "KiCad")(uri "${NOSLIB_DIR}/NosInputOutput.pretty")(options "")(descr ""))
 	(lib (name "NosPackage")(type "KiCad")(uri "${NOSLIB_DIR}/NosPackage.pretty")(options "")(descr ""))
