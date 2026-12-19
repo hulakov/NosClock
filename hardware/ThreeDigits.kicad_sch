@@ -1306,7 +1306,7 @@
 					(justify left top)
 				)
 			)
-			(property "Description" "RGB LED with integrated controller"
+			(property "Description" "RGB LED with integrated controller. AliExpress SK6812MINI variant without a datasheet: pins 1 VDD, 2 DOUT, 3 VSS, 4 DIN (the official SK6812MINI rotated 90 degrees). The Datasheet link is the official part, its pinout differs."
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4284,7 +4284,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "RGB LED with integrated controller. AliExpress SK6812MINI variant without a datasheet: pins 1 VDD, 2 DOUT, 3 VSS, 4 DIN (the official SK6812MINI rotated 90 degrees). The Datasheet link is the official part, its pinout differs."
 			(at 229.87 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -4956,7 +4956,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "RGB LED with integrated controller. AliExpress SK6812MINI variant without a datasheet: pins 1 VDD, 2 DOUT, 3 VSS, 4 DIN (the official SK6812MINI rotated 90 degrees). The Datasheet link is the official part, its pinout differs."
 			(at 185.42 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -5967,7 +5967,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "RGB LED with integrated controller. AliExpress SK6812MINI variant without a datasheet: pins 1 VDD, 2 DOUT, 3 VSS, 4 DIN (the official SK6812MINI rotated 90 degrees). The Datasheet link is the official part, its pinout differs."
 			(at 184.15 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -6831,7 +6831,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "RGB LED with integrated controller. AliExpress SK6812MINI variant without a datasheet: pins 1 VDD, 2 DOUT, 3 VSS, 4 DIN (the official SK6812MINI rotated 90 degrees). The Datasheet link is the official part, its pinout differs."
 			(at 229.87 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -7271,7 +7271,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "RGB LED with integrated controller. AliExpress SK6812MINI variant without a datasheet: pins 1 VDD, 2 DOUT, 3 VSS, 4 DIN (the official SK6812MINI rotated 90 degrees). The Datasheet link is the official part, its pinout differs."
 			(at 186.69 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -7673,7 +7673,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "RGB LED with integrated controller. AliExpress SK6812MINI variant without a datasheet: pins 1 VDD, 2 DOUT, 3 VSS, 4 DIN (the official SK6812MINI rotated 90 degrees). The Datasheet link is the official part, its pinout differs."
 			(at 228.6 143.51 0)
 			(hide yes)
 			(show_name no)

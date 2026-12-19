@@ -48,7 +48,7 @@ NosClock uses a custom 2-layer PCB (144 × 60 mm) designed in **[KiCad](https://
 - **Timekeeping**: [DS3231MZ](https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231M.pdf) I2C Real-Time Clock with CR1220 battery backup and NTP synchronization.
 - **Sensors**:
   - Sensirion [SCD4x / SCD41](https://sensirion.com/media/documents/48C4B71E/66432D15/Sensirion_CO2_Sensors_SCD4x_Datasheet.pdf) CO2, temperature, and humidity sensor (optional, I2C address `0x62`).
-- **RGB Backlight**: 12x [SK6812MINI](https://mouser.com/datasheet/2/737/SK6812MINI_REV02_EN-1501726.pdf) addressable RGB LEDs under the tubes, plus 4x RGB colon LEDs driven by an [AW9523B](https://www.awinic.com/en/product-detail/AW9523B) I2C LED driver.
+- **RGB Backlight**: 12x [SK6812MINI](https://mouser.com/datasheet/2/737/SK6812MINI_REV02_EN-1501726.pdf) addressable RGB LEDs under the tubes (a variant with a [non-standard pinout](#sk6812mini-pinout)), plus 4x RGB colon LEDs driven by an [AW9523B](https://www.awinic.com/en/product-detail/AW9523B) I2C LED driver.
 - **Buttons**: `SW2` on GPIO0 turns the display on or off; `SW1` on GPIO1 is free for your own automations.
 - **Status LED**: `D18` on GPIO4 (lights when the pin is low), shows that the ESP32 is running.
 - **Power & Connectivity**:
@@ -137,7 +137,7 @@ The solder jumpers `JP1`–`JP4` are bare pads on the PCB: you only need solder 
 #### SK6812MINI pinout
 
 > [!WARNING]
-> The backlight LEDs `D6`–`D17` sold in the [linked listing](https://s.click.aliexpress.com/e/_c4mkH7AZ) do **not** use the pin order from the official [SK6812MINI datasheet](https://mouser.com/datasheet/2/737/SK6812MINI_REV02_EN-1501726.pdf). The PCB is made for the LEDs from the listing:
+> The backlight LEDs `D6`–`D17` sold in the [linked listing](https://s.click.aliexpress.com/e/_c4mkH7AZ) do **not** use the pin order from the official [SK6812MINI datasheet](https://mouser.com/datasheet/2/737/SK6812MINI_REV02_EN-1501726.pdf). The seller gives no datasheet for them. The pin order below was found on real LEDs from the listing, and the PCB is made for it:
 >
 > | Pin | Linked listing (PCB) | Official datasheet |
 > |---|---|---|
@@ -148,9 +148,8 @@ The solder jumpers `JP1`–`JP4` are bare pads on the PCB: you only need solder 
 >
 > The pins are in the same order around the LED, just shifted by one. A part that follows the official datasheet is the same LED turned by 90°.
 >
-> - The marked corner of each LED footprint on the PCB is **pad 3, GND**.
-> - Before you solder, find the GND pin on your LEDs (from the seller's drawing, or with a multimeter in diode mode) and put it on that corner.
-> - If you buy the LEDs from another seller, check their pinout first.
+> - The marked (cut) corner of each LED footprint on the PCB is **pad 3, GND**.
+> - Buy the LEDs from the linked listing. LEDs from another seller may follow the official datasheet: then they must be soldered turned by 90°.
 > - Solder `D6` first (it is the first LED in the chain) and test it with [`SK6812_Test`](arduino/SK6812_Test/SK6812_Test.ino) before you solder the other eleven.
 
 
