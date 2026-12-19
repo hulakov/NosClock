@@ -7,3 +7,9 @@
 	(constraint silk_clearance (min 0mm))
 	(severity ignore)
 	(condition "(A.memberOfFootprint('NX*') && A.Line_Width == 0.254mm) || (B.memberOfFootprint('NX*') && B.Line_Width == 0.254mm)"))
+
+# Solder jumpers JP*: the 0.3 mm gap between the two pads is set by the footprint
+# and is fine for 5V/12V; the PWR netclass clearance (0.35 mm) must not apply there.
+(rule "Solder jumper pad gap"
+	(constraint clearance (min 0.25mm))
+	(condition "A.memberOfFootprint('JP*') && B.memberOfFootprint('JP*') && A.Type == 'Pad' && B.Type == 'Pad'"))

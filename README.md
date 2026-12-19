@@ -63,7 +63,7 @@ Schematics and PCB layout (KiCad): [`hardware/`](hardware/).
 
 1. [Order the components](#step-1--order-the-components)
 2. [Order the PCB](#step-2--order-the-pcb)
-3. [Solder the board](#step-3--solder-the-board) *(guide coming soon)*
+3. [Solder the board](#step-3--solder-the-board)
 4. [3D-print the enclosure](#step-4--3d-print-the-enclosure)
 5. [Flash the firmware](#step-5--flash-the-firmware)
 6. [Use your clock](#step-6--use-your-clock)
@@ -171,10 +171,88 @@ The PCB is ordered as a bare board (no parts soldered). You solder the component
 
 ### Step 3 — Solder the board
 
-> [!NOTE]
-> **A detailed step-by-step soldering guide is coming soon.**
-
 The [interactive BOM](hardware/bom/ibom.html) shows where each part goes on the board. Download the file and open it in your browser.
+
+Solder the board **one block at a time** and test each block before moving on. A fault then shows up right away, and it cannot damage parts you have not soldered yet. The test sketches are in [`arduino/`](arduino/). Open them in the Arduino IDE with the ESP32 core installed, board **ESP32C3 Dev Module**, **USB CDC On Boot: Enabled**.
+
+#### Solder jumpers
+
+The board has three solder jumpers. All three come **open** from the factory.
+
+| Jumper | Connects | During bring-up | Normal use |
+|---|---|---|---|
+| `JP2` USB_5V | USB VBUS → +5V rail | soldered in 3.1, removed in 3.6 | **open** |
+| `JP3` BUCK_5V | 5V buck (MP2307) output → +5V rail | soldered in 3.6 | soldered |
+| `JP4` BOOST_12V | +12V → 170V boost (UC3843) | soldered in 3.5 | soldered |
+
+To close a jumper, bridge its two pads with solder. To open it again, remove the solder with desoldering braid and check with a multimeter that the pads are no longer connected.
+
+> [!WARNING]
+> Never have `JP2` and `JP3` soldered at the same time. The USB port and the 5V buck would then drive the same rail, and USB power would leak back through the buck into the 12V side.
+
+Measure voltages against one of the `GND` test points.
+
+#### 3.1 ESP32 and USB
+
+Solder: `J1` (USB-C), `R6`, `R7`, `U6` with `C9`, `C10`, `C11`, `U1` (ESP32-C3) with `C1`, `R1`, `C4`, `R2`, `R3`, `R4`, the status LED `D18` with `R28`, and the buttons `SW1`, `SW2`. Bridge `JP2`. Leave `JP1` open.
+
+Test:
+1. Plug in USB. Check about 5V on test point `5V` and 3.3V on `3V3`.
+2. Flash [`StatusLED_Test`](arduino/StatusLED_Test/StatusLED_Test.ino). The status LED blinks once a second, and the serial monitor prints the chip info and `alive`.
+3. Press each button: the serial monitor shows it, and the LED blinks fast while the button is held.
+
+If the board does not show up as a USB port, bridge `JP1` (BOOT) with tweezers while you plug in USB, flash, then release it.
+
+#### 3.2 Real-time clock
+
+Solder: `U3` (DS3231MZ), `C5`, the battery holder `BT1`. Insert a CR1220 battery.
+
+Test: flash [`DS3231_Test`](arduino/DS3231_Test/DS3231_Test.ino). It must find `0x68` on the I2C bus. Send `c` to set the time, unplug USB for a minute, plug it back in: the time must still be correct.
+
+#### 3.3 Colon LEDs
+
+Solder: `U2` (AW9523B), `C2`, `C3`, `R5`, the RGB LEDs `D1`–`D4`.
+
+Test: flash [`AW9523B_Test`](arduino/AW9523B_Test/AW9523B_Test.ino). Each colon LED lights red, then green, then blue.
+
+#### 3.4 Tube backlight
+
+Solder: `U5` (SN74LV1T34), `R8`, the SK6812MINI LEDs `D6`–`D17` with their capacitors `C25`–`C30` and `C32`–`C37`.
+
+Test: flash [`SK6812_Test`](arduino/SK6812_Test/SK6812_Test.ino). One LED at a time runs through all twelve in red, green and blue. Keep the brightness low: at full white the LEDs draw more than a USB port can give.
+
+#### 3.5 Power supplies
+
+Unplug USB before soldering. The rest of the tests in this step only need a multimeter.
+
+Solder:
+- 12V input: `J3`.
+- 5V buck: `U7` (MP2307), `L1`, `C8`, `C12`–`C17`, `R9`–`R12`.
+- 170V boost: `U8` (UC3843), `Q1`, `L2`, `D5`, `C18`–`C23`, `R13`–`R21`.
+
+Test:
+1. Connect the 12V adapter (USB unplugged). Check 12V on test point `12V`, and about 5V on the `JP3` pad on the MP2307 side. The rest of the board stays off, because `JP3` is open.
+2. Disconnect 12V and bridge `JP4`.
+3. Connect 12V again and check about 170V on test point `170V`. **High voltage: touch the board only with the probe.**
+4. Disconnect 12V and wait until test point `170V` drops below 30V (a few seconds) before you touch the board.
+
+#### 3.6 Switch to 12V power
+
+1. Remove the solder from `JP2` and check that it is open.
+2. Bridge `JP3`.
+3. Connect only the 12V adapter. Check 5V and 3.3V on the test points. Flash `StatusLED_Test` again over USB: the status LED must blink.
+
+From now on the board always runs from 12V. You can still connect USB to flash it or read logs, but USB no longer powers anything.
+
+#### 3.7 Nixie tubes
+
+Unplug 12V and wait for the 170V to discharge.
+
+Solder: the level shifter `U4` (CD4504) with `C6`, `C7`, the HV5222 sockets `U9`, `U10` with `C24`, `C31`, the anode resistors `R22`–`R27`, and the tubes `NX1`–`NX6`. Insert the HV5222 chips into the sockets, with the bevelled corner matching the socket.
+
+Test: connect 12V and USB, flash [`IN12_Test`](arduino/IN12_Test/IN12_Test.ino). All six tubes show the same digit, stepping 1…9. Check that every digit of every tube lights fully. Send a number 0–100 in the serial monitor to change the brightness.
+
+The board is done. Flash the real firmware in [Step 5](#step-5--flash-the-firmware).
 
 ---
 

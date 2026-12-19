@@ -620,6 +620,184 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Jumper:SolderJumper_2_Open"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SolderJumper_2_Open"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Solder Jumper, 2-pole, open"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "solder jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SolderJumper*Open*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Open_0_1"
+				(polyline
+					(pts
+						(xy -0.254 1.016) (xy -0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.254 -1.016)
+					(mid -1.2656 0)
+					(end -0.254 1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start 0.254 1.016)
+					(mid 1.2656 0)
+					(end 0.254 -1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 1.016) (xy 0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Open_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "NosPower:MP2307DN-LF-Z"
 			(pin_names
 				(offset 1.016)
@@ -1258,6 +1436,17 @@
 		)
 		(uuid "acace355-f46b-4a75-9580-54656148f8f0")
 	)
+	(text "JP3 (factory open): solder after the 5V check on pad 1.\nKeep open while JP2 (USB 5V) is soldered."
+		(exclude_from_sim no)
+		(at 165.1 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c59d6ce0-e00d-437b-a101-d64241c441ec")
+	)
 	(junction
 		(at 139.7 74.93)
 		(diameter 0)
@@ -1331,12 +1520,6 @@
 		(uuid "9246304b-2b6a-40ca-9b0b-fd57fe7906ab")
 	)
 	(junction
-		(at 184.15 74.93)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c5dfaa0d-2ee0-4de7-b736-42361c7fb94d")
-	)
-	(junction
 		(at 46.99 102.87)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1388,6 +1571,16 @@
 	)
 	(wire
 		(pts
+			(xy 198.12 74.93) (xy 203.2 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "055235e1-97da-4f32-ad29-64e1e2411f02")
+	)
+	(wire
+		(pts
 			(xy 234.95 74.93) (xy 234.95 77.47)
 		)
 		(stroke
@@ -1435,6 +1628,26 @@
 			(type default)
 		)
 		(uuid "1544265a-dd61-44bb-9faa-3713644bf8ae")
+	)
+	(wire
+		(pts
+			(xy 193.04 74.93) (xy 198.12 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19738d85-6b42-4662-b107-30deaf3580dc")
+	)
+	(wire
+		(pts
+			(xy 189.23 74.93) (xy 193.04 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ba642fa-ded3-4f34-b379-4c4e4da3dea6")
 	)
 	(wire
 		(pts
@@ -1638,13 +1851,13 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 74.93) (xy 203.2 74.93)
+			(xy 175.26 74.93) (xy 179.07 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "80d60271-e575-4353-a4eb-0777d74ac3eb")
+		(uuid "81db590d-c4d3-4ae3-ba28-b8bc9b989a59")
 	)
 	(wire
 		(pts
@@ -1745,16 +1958,6 @@
 			(type default)
 		)
 		(uuid "b7628cc9-f20d-4fa6-befc-e5e9b9269b71")
-	)
-	(wire
-		(pts
-			(xy 184.15 66.04) (xy 184.15 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b967b053-f88c-4f8f-bb96-d6cbfcb7d2f5")
 	)
 	(wire
 		(pts
@@ -1898,6 +2101,16 @@
 	)
 	(wire
 		(pts
+			(xy 193.04 66.04) (xy 193.04 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbf80426-cba5-4aae-8bb7-4311e6a8db46")
+	)
+	(wire
+		(pts
 			(xy 234.95 87.63) (xy 234.95 85.09)
 		)
 		(stroke
@@ -1925,26 +2138,6 @@
 			(type default)
 		)
 		(uuid "e51fd5cf-81b9-4cfe-8aa5-47007f7dcc7e")
-	)
-	(wire
-		(pts
-			(xy 184.15 74.93) (xy 193.04 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e594e678-7972-4f4a-abef-199ba7b5ca17")
-	)
-	(wire
-		(pts
-			(xy 184.15 74.93) (xy 175.26 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f159626f-34c1-40d9-81c2-aef22e88ab62")
 	)
 	(wire
 		(pts
@@ -1995,6 +2188,16 @@
 			(justify left bottom)
 		)
 		(uuid "192e3364-3eaa-4337-8f36-2c425f40d1ec")
+	)
+	(label "PWR_5V_BUCK"
+		(at 162.56 74.93 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "63605040-efd3-4312-8c8a-dfc2c4c2bbc0")
 	)
 	(label "SW"
 		(at 139.7 74.93 0)
@@ -2050,7 +2253,7 @@
 	)
 	(hierarchical_label "+5V"
 		(shape output)
-		(at 184.15 66.04 90)
+		(at 193.04 66.04 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4680,6 +4883,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 184.15 74.93 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a175f30b-6722-424e-a012-76efd854ed0c")
+		(property "Reference" "JP3"
+			(at 184.15 71.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BUCK_5V"
+			(at 184.15 73.025 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+			(at 184.15 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 184.15 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Connects the MP2307 output to +5V. Factory open: solder after checking 5V on pad 1."
+			(at 184.15 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6f99b543-e4cb-402a-bffd-6b21aad05634")
+		)
+		(pin "2"
+			(uuid "1cf7961e-d2f1-4ad8-9528-eb5f0bfa207a")
+		)
+		(instances
+			(project "NosClock"
+				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
+					(reference "JP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:NetTie_2")
 		(at 105.41 105.41 90)
 		(unit 1)
@@ -5054,7 +5336,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 175.26 74.93 0)
+		(at 198.12 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5065,7 +5347,7 @@
 		(fields_autoplaced yes)
 		(uuid "b7ba929b-eb66-40a6-8fd6-4f51492a6635")
 		(property "Reference" "#FLG06"
-			(at 175.26 73.025 0)
+			(at 198.12 73.025 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5076,7 +5358,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 175.26 69.85 0)
+			(at 198.12 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5086,7 +5368,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 175.26 74.93 0)
+			(at 198.12 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5097,7 +5379,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 175.26 74.93 0)
+			(at 198.12 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5108,7 +5390,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 175.26 74.93 0)
+			(at 198.12 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
