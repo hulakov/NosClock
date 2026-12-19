@@ -7,8 +7,8 @@ namespace nosclock {
 
 static const char *const TAG = "nosclock.aw9523";
 
-// Since board v3.0 the AW9523B RSTN pin is driven by GPIO3 and pulled to GND by R701,
-// so the chip stays in reset (LEDs off) until firmware releases it.
+// Since board v3.0 the AW9523B RSTN pin is driven by GPIO3 and pulled to GND by R5,
+// so the chip stays in reset until firmware releases it.
 // On older boards GPIO3 is not connected and driving it is harmless.
 static constexpr gpio_num_t RSTN_PIN = GPIO_NUM_3;
 
@@ -19,8 +19,8 @@ void Aw9523::setup(esphome::i2c::I2CBus *bus) {
   gpio_set_direction(RSTN_PIN, GPIO_MODE_OUTPUT);
   gpio_set_level(RSTN_PIN, 1);
 
-  // Out of reset the pins are in GPIO mode and the LEDs are on, so switch to LED mode
-  // (dimming registers reset to 0 = off) as soon as the chip answers.
+  // Out of reset the pins are in GPIO mode, high / Hi-Z (AD0 = AD1 = VCC), so the LEDs are off.
+  // Switch to LED mode (dimming registers reset to 0 = off) as soon as the chip answers.
   bool ok = false;
   for (int attempt = 0; attempt < 100 && !ok; attempt++) {
     ok = write_reg(0x12, 0x00);  // REG_LED_P0
@@ -28,7 +28,7 @@ void Aw9523::setup(esphome::i2c::I2CBus *bus) {
       esp_rom_delay_us(100);
   }
   if (!ok)
-    ESP_LOGE(TAG, "AW9523B does not answer at 0x58");
+    ESP_LOGE(TAG, "AW9523B does not answer at 0x%02X", ADDR);
   write_reg(0x13, 0x00);  // REG_LED_P1
   write_reg(0x11, 0x03);  // REG_GCR
 
@@ -42,7 +42,7 @@ bool Aw9523::write_reg(uint8_t reg, uint8_t value) {
   if (m_bus == nullptr)
     return false;
   uint8_t data[2] = {reg, value};
-  return m_bus->write(0x58, data, 2) == esphome::i2c::ERROR_OK;
+  return m_bus->write(ADDR, data, 2) == esphome::i2c::ERROR_OK;
 }
 
 void Aw9523::set_dot_color(int dot_index, esphome::Color color) {

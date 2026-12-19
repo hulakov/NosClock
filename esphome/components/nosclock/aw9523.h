@@ -12,6 +12,9 @@ class Aw9523 {
  private:
   bool write_reg(uint8_t reg, uint8_t value);
 
+  // AD0 = AD1 = VCC: outputs come up high / Hi-Z after reset, so the LEDs stay off.
+  static constexpr uint8_t ADDR = 0x5B;
+
   esphome::i2c::I2CBus *m_bus = nullptr;
   esphome::Color m_last_colors[4];
 };

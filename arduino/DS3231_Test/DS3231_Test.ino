@@ -2,7 +2,7 @@
 //
 // I2C: SDA = GPIO8 (R102 4.7K pull-up), SCL = GPIO9 (R103 4.7K pull-up)
 // Backup battery: BT101 -> VBAT
-// Expected I2C devices: 0x68 DS3231MZ, 0x58 AW9523B (U701, AD0 = AD1 = GND)
+// Expected I2C devices: 0x68 DS3231MZ, 0x5B AW9523B (AD0 = AD1 = VCC)
 //
 // Arduino IDE settings (ESP32 core):
 //   Board: "ESP32C3 Dev Module", USB CDC On Boot: "Enabled"
@@ -21,7 +21,7 @@
 constexpr int SDA_PIN = 8;
 constexpr int SCL_PIN = 9;
 constexpr uint8_t DS3231_ADDR = 0x68;
-constexpr uint8_t AW9523_ADDR = 0x58;
+constexpr uint8_t AW9523_ADDR = 0x5B;
 
 RTC_DS3231 rtc;
 bool rtc_ok = false;
@@ -40,7 +40,7 @@ void scan_i2c()
         if (Wire.endTransmission() == 0)
         {
             const char* name = addr == DS3231_ADDR ? "DS3231MZ (U103)"
-                             : addr == AW9523_ADDR ? "AW9523B (U701)"
+                             : addr == AW9523_ADDR ? "AW9523B"
                                                    : "unknown";
             Serial.printf("  0x%02X  %s\n", addr, name);
             ++found;

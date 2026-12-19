@@ -1,6 +1,6 @@
 // AW9523B (U701) + RGB LEDs D701-D704 test for NosClock v2.
 //
-// I2C: SDA = GPIO8, SCL = GPIO9, address 0x58 (AD0 = AD1 = GND)
+// I2C: SDA = GPIO8, SCL = GPIO9, address 0x5B (AD0 = AD1 = VCC)
 // LEDs: common anode on +5V, cathodes driven by AW9523B constant-current sinks (LED mode)
 //
 //         R      G      B
@@ -22,7 +22,7 @@
 constexpr int SDA_PIN = 8;
 constexpr int SCL_PIN = 9;
 constexpr int RSTN_PIN = 3;  // AW9523B RSTN, board v3.0+
-constexpr uint8_t AW9523_ADDR = 0x58;
+constexpr uint8_t AW9523_ADDR = 0x5B;  // AD0 = AD1 = VCC: outputs come up high / Hi-Z, LEDs off
 
 constexpr uint8_t REG_ID = 0x10;        // reads 0x23
 constexpr uint8_t REG_GCR = 0x11;       // bits 1:0 = max current: 0 = Imax (~37 mA), 1 = 3/4, 2 = 1/2, 3 = 1/4
@@ -169,7 +169,7 @@ void setup()
     Serial.println("NosClock v2 AW9523B + RGB LEDs test");
     if (!aw_ok)
     {
-        Serial.println("ERROR: no ACK at 0x58 within 3 s. Check U701 soldering (incl. thermal pad), "
+        Serial.println("ERROR: no ACK at 0x5B within 3 s. Check U701 soldering (incl. thermal pad), "
                        "RSTN voltage (should reach 3.3 V), R701, C701");
         return;
     }
