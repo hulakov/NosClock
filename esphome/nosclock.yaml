@@ -94,7 +94,7 @@ one_wire:
 
 output:
   - platform: ledc
-    pin: GPIO10
+    pin: GPIO6
     id: tubes_en
     frequency: 1000Hz
 
@@ -173,14 +173,26 @@ sensor:
 binary_sensor:
   - platform: gpio
     pin:
-      number: GPIO21
+      number: GPIO0
       mode: INPUT_PULLUP
       inverted: true
-    name: "Multi-Button"
+    name: "Button 1"
     id: clock_button
+    filters:
+      - delayed_on_off: 20ms
     on_press:
       - lambda: |-
           nosclock_controller->toggle_clock();
+
+  - platform: gpio
+    pin:
+      number: GPIO1
+      mode: INPUT_PULLUP
+      inverted: true
+    name: "Button 2"
+    id: clock_button_2
+    filters:
+      - delayed_on_off: 20ms
 
   - platform: template
     name: "High CO2 Alert"

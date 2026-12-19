@@ -15,6 +15,7 @@ class NosTubes {
   uint32_t get_single_digit_bit(int num, int pos);
   uint32_t get_3_digits(int d1, int d2, int d3);
   void shift_out_32(uint32_t data);
+  void strobe();
 
   std::array<int, 6> m_last_digits{-1, -1, -1, -1, -1, -1};
   bool m_last_enabled = false;

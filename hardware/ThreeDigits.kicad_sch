@@ -3767,7 +3767,7 @@
 		)
 		(uuid "f77e1b83-197a-40ed-8a92-da596e2d7adb")
 	)
-	(hierarchical_label "+12V"
+	(hierarchical_label "STR"
 		(shape input)
 		(at 33.02 86.36 180)
 		(effects
