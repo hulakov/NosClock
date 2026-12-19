@@ -6363,7 +6363,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "NosLib:BAT_CH291-1220LF"
+		(property "Footprint" "NosPower:BAT_CH291-1220LF"
 			(at 161.29 136.906 90)
 			(hide yes)
 			(show_name no)
@@ -7073,7 +7073,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "NosLib:TestPoint_Pad_1.0x1.0mm"
+		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 			(at 233.68 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -7151,7 +7151,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "NosLib:TestPoint_Pad_1.0x1.0mm"
+		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 			(at 267.97 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -7317,7 +7317,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "NosLib:TestPoint_Pad_1.0x1.0mm"
+		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 			(at 267.97 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -7707,7 +7707,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "NosLib:TestPoint_Pad_1.0x1.0mm"
+		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 			(at 233.68 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -8835,7 +8835,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "NosLib:TestPoint_Pad_1.0x1.0mm"
+		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 			(at 247.65 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -9560,7 +9560,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "NosLib:TestPoint_Pad_1.0x1.0mm"
+		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 			(at 267.97 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -10130,7 +10130,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "NosLib:TestPoint_Pad_1.0x1.0mm"
+		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 			(at 260.35 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -10692,7 +10692,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "NosLib:TestPoint_Pad_1.0x1.0mm"
+		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 			(at 233.68 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -12077,7 +12077,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "NosLib:TestPoint_Pad_1.0x1.0mm"
+		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 			(at 267.97 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -13453,7 +13453,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "NosLib:TestPoint_Pad_1.0x1.0mm"
+		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 			(at 224.79 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -13709,7 +13709,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "NosLib:TestPoint_Pad_1.0x1.0mm"
+		(property "Footprint" "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 			(at 269.24 162.56 0)
 			(hide yes)
 			(show_name no)

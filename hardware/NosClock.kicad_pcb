@@ -1995,7 +1995,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:TestPoint_Pad_1.0x1.0mm"
+	(footprint "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 		(layer "F.Cu")
 		(uuid "0f18a25a-5f5f-4c50-9b5d-382b09d10fba")
 		(at 115.4 117.892109)
@@ -3881,7 +3881,7 @@
 			(uuid "1ced6818-4122-4258-bdab-a11c609207c3")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-Mini_PLCC4_3.5x3.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4851,7 +4851,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:TestPoint_Pad_1.0x1.0mm"
+	(footprint "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 		(layer "F.Cu")
 		(uuid "2ccb2d72-40ba-4ae7-bbac-809f8120d9ff")
 		(at 115.4 115.48397)
@@ -7882,7 +7882,7 @@
 			(uuid "dc912aa6-1438-4e62-a952-4a241b45b40d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-Mini_PLCC4_3.5x3.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9243,9 +9243,9 @@
 			(uuid "fec7aa40-068e-43f2-966f-125fa9fe807f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 0.25 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -9255,7 +9255,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:nixies-us-IN-12"
+	(footprint "NosDisplay:nixies-us-IN-12"
 		(layer "F.Cu")
 		(uuid "44bb7d8d-ed34-4a05-8948-a2a1da550cfd")
 		(at 121.930036 80.95)
@@ -9985,8 +9985,19 @@
 			)
 		)
 		(embedded_fonts no)
+		(model "${NOSLIB_DIR}/NosDisplay.3dshapes/IN-12.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
-	(footprint "NosLib:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm_ThermalVias"
+	(footprint "NosPackage:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm_ThermalVias"
 		(layer "F.Cu")
 		(uuid "4683883c-4d09-44a6-9cb7-34240d1fc210")
 		(at 193.270404 103.119865 90)
@@ -10584,7 +10595,7 @@
 			(uuid "e563eff8-2b51-40dc-9e7a-0d2000d70562")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10596,7 +10607,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:TestPoint_Pad_1.0x1.0mm"
+	(footprint "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 		(layer "F.Cu")
 		(uuid "46a61258-3bc0-454b-8bb0-3f9c8c76244b")
 		(at 186 61.75 180)
@@ -11294,7 +11305,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:TestPoint_Pad_1.0x1.0mm"
+	(footprint "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 		(layer "F.Cu")
 		(uuid "5087ed15-50f6-47a2-8379-10673f31bfa2")
 		(at 186 64.5 180)
@@ -13101,7 +13112,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:nixies-us-IN-12"
+	(footprint "NosDisplay:nixies-us-IN-12"
 		(layer "F.Cu")
 		(uuid "5f4e76db-e0e0-463d-a901-62f1c9240c30")
 		(at 142.069965 80.95)
@@ -13831,6 +13842,17 @@
 			)
 		)
 		(embedded_fonts no)
+		(model "${NOSLIB_DIR}/NosDisplay.3dshapes/IN-12.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm"
 		(layer "F.Cu")
@@ -14226,7 +14248,7 @@
 			(uuid "954d518a-3ece-47d2-944f-7d1e593ff683")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-Mini_PLCC4_3.5x3.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14632,7 +14654,7 @@
 			(uuid "522c32a4-3f8f-4ee9-9e79-86b455fb57be")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-Mini_PLCC4_3.5x3.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17814,7 +17836,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:TestPoint_Pad_1.0x1.0mm"
+	(footprint "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 		(layer "F.Cu")
 		(uuid "7105586e-b71a-427a-bb86-062d1ba5702c")
 		(at 191.75 64.5)
@@ -19108,7 +19130,7 @@
 			(uuid "328caa54-61ce-449a-9a02-eff403b73ccc")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_LCC.3dshapes/PLCC-44_SMD-Socket.step"
+		(model "${NOSLIB_DIR}/NosPackage.3dshapes/PLCC-44_SMD-Socket.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19779,7 +19801,7 @@
 			(uuid "eaf52fdf-4a08-43e3-9b39-68228d79b662")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-Mini_PLCC4_3.5x3.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20767,7 +20789,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "NosLib:TestPoint_Pad_1.0x1.0mm"
+	(footprint "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 		(layer "F.Cu")
 		(uuid "798cb316-7a88-4ba2-888c-1f8ef7078166")
 		(at 85 96.4)
@@ -21919,7 +21941,7 @@
 			(uuid "f43c0009-5099-47c6-b445-fbfac1dc6b40")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-Mini_PLCC4_3.5x3.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22846,7 +22868,7 @@
 			(uuid "b7dacbfd-ef89-48ad-8014-9d148a190577")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_6.3x6.3_H3.step"
+		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Changjiang_FXL0630.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -23930,7 +23952,7 @@
 			(uuid "e69eac93-f5da-472b-90ed-dff0ac30d1b1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-Mini_PLCC4_3.5x3.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24472,7 +24494,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:TestPoint_Pad_1.0x1.0mm"
+	(footprint "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 		(layer "F.Cu")
 		(uuid "9806d9e1-8b03-41ec-92d6-1f5614bf8285")
 		(at 183.526674 118)
@@ -25649,7 +25671,7 @@
 			(uuid "78482b2f-767b-42cc-8055-2660d04a9c17")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_LCC.3dshapes/PLCC-44_SMD-Socket.step"
+		(model "${NOSLIB_DIR}/NosPackage.3dshapes/PLCC-44_SMD-Socket.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -25661,7 +25683,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:TestPoint_Pad_1.0x1.0mm"
+	(footprint "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 		(layer "F.Cu")
 		(uuid "98592ad8-ab23-49a6-aeec-d12c3768ac79")
 		(at 192.697349 118)
@@ -26753,7 +26775,7 @@
 			(uuid "f2757bd0-12fd-4f44-86b4-0b8f36882f51")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-Mini_PLCC4_3.5x3.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -27429,7 +27451,7 @@
 			(uuid "cf9d8e90-2dad-4045-a3a9-e4341b2c8440")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-Mini_PLCC4_3.5x3.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -27835,7 +27857,7 @@
 			(uuid "3a1657aa-2263-4a1f-88fb-728313f68f65")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-Mini_PLCC4_3.5x3.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -28330,7 +28352,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:nixies-us-IN-12"
+	(footprint "NosDisplay:nixies-us-IN-12"
 		(layer "F.Cu")
 		(uuid "a843962f-dedb-425c-ad06-93dc4267ae71")
 		(at 171.930036 80.95)
@@ -29060,6 +29082,17 @@
 			)
 		)
 		(embedded_fonts no)
+		(model "${NOSLIB_DIR}/NosDisplay.3dshapes/IN-12.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -34638,7 +34671,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:nixies-us-IN-12"
+	(footprint "NosDisplay:nixies-us-IN-12"
 		(layer "F.Cu")
 		(uuid "c4df1406-af23-45cd-bd9b-19209ed59ae1")
 		(at 192.069965 80.95)
@@ -35368,6 +35401,17 @@
 			)
 		)
 		(embedded_fonts no)
+		(model "${NOSLIB_DIR}/NosDisplay.3dshapes/IN-12.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm"
 		(layer "F.Cu")
@@ -36438,7 +36482,7 @@
 			(uuid "054f3572-9619-4099-bc08-4b2e4e990815")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-Mini_PLCC4_3.5x3.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -37109,7 +37153,7 @@
 			(uuid "99a566e7-2034-4cef-8f97-6913f76732fb")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-Mini_PLCC4_3.5x3.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -37121,7 +37165,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:TestPoint_Pad_1.0x1.0mm"
+	(footprint "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 		(layer "F.Cu")
 		(uuid "cf9b1eab-1d50-4872-b7eb-a4748ec01325")
 		(at 178.669542 118)
@@ -39195,7 +39239,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:TestPoint_Pad_1.0x1.0mm"
+	(footprint "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 		(layer "F.Cu")
 		(uuid "dec9ed24-9d43-4f3a-878e-4ae99de38096")
 		(at 187.735306 118.026469)
@@ -39628,7 +39672,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:TestPoint_Pad_1.0x1.0mm"
+	(footprint "NosInputOutput:TestPoint_Pad_1.0x1.0mm"
 		(layer "F.Cu")
 		(uuid "ea396dc8-ef71-42cd-a98f-8929c2838e0c")
 		(at 65.4 97.2)
@@ -40668,7 +40712,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:nixies-us-IN-12"
+	(footprint "NosDisplay:nixies-us-IN-12"
 		(layer "F.Cu")
 		(uuid "f071dbdc-c102-4750-a45e-80a06ba03ca2")
 		(at 71.930036 80.95)
@@ -41398,6 +41442,17 @@
 			)
 		)
 		(embedded_fonts no)
+		(model "${NOSLIB_DIR}/NosDisplay.3dshapes/IN-12.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -41929,7 +41984,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:nixies-us-IN-12"
+	(footprint "NosDisplay:nixies-us-IN-12"
 		(layer "F.Cu")
 		(uuid "fe219f44-3d79-4dcb-9dc3-d69b59c765ef")
 		(at 92.069965 80.95)
@@ -42659,6 +42714,17 @@
 			)
 		)
 		(embedded_fonts no)
+		(model "${NOSLIB_DIR}/NosDisplay.3dshapes/IN-12.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -43284,7 +43350,7 @@
 			)
 		)
 	)
-	(footprint "NosLib:BAT_CH291-1220LF"
+	(footprint "NosPower:BAT_CH291-1220LF"
 		(layer "B.Cu")
 		(uuid "95da4efe-5937-4157-b359-3bd26460aa7f")
 		(at 98.916711 101.202949 -90)
@@ -44150,7 +44216,7 @@
 			(uuid "76381ca6-ceca-4845-83c3-3144b4f59971")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/NosLib.pretty/CH291-1220LF--3DModel-STEP-740395.STEP"
+		(model "${NOSLIB_DIR}/NosPower.3dshapes/CH291-1220LF--3DModel-STEP-740395.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -44158,7 +44224,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -90 -0 -90)
+				(xyz -90 0 -90)
 			)
 		)
 	)
@@ -44502,9 +44568,9 @@
 			(uuid "c8f4ae99-bce2-49c4-a6d7-bc6dfaed7ffa")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53047-0410_1x04_P1.25mm_Vertical.step"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53398-0471_1x04-1MP_P1.25mm_Vertical.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 1.875 -1.25 0)
 			)
 			(scale
 				(xyz 1 1 1)

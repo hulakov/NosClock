@@ -620,7 +620,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "NosLib:MP2307DN-LF-Z"
+		(symbol "NosPower:MP2307DN-LF-Z"
 			(pin_names
 				(offset 1.016)
 			)
@@ -651,7 +651,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Footprint" "NosLib:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm_ThermalVias"
+			(property "Footprint" "NosPackage:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm_ThermalVias"
 				(at 7.874 37.084 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5956,7 +5956,7 @@
 		)
 	)
 	(symbol
-		(lib_id "NosLib:MP2307DN-LF-Z")
+		(lib_id "NosPower:MP2307DN-LF-Z")
 		(at 105.41 78.74 0)
 		(unit 1)
 		(body_style 1)
@@ -5986,7 +5986,7 @@
 				)
 			)
 		)
-		(property "Footprint" "NosLib:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm_ThermalVias"
+		(property "Footprint" "NosPackage:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.29x3mm_ThermalVias"
 			(at 113.284 41.656 0)
 			(hide yes)
 			(show_name no)
