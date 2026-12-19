@@ -18768,7 +18768,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "32-channel serial-to-parallel converter with 220V open-drain outputs, PLCC-44 (Microchip HV5222PJ-G)"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18777,19 +18777,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Check_prices" "https://www.snapeda.com/parts/HV5222PG-G/Microchip+Technology/view-part/?ref=eda"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5cf3f6ec-93e0-4e9f-8cbe-7c7ddc98dd37")
-			(effects
-				(font
-					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -18807,46 +18794,7 @@
 				)
 			)
 		)
-		(property "VENDOR" "Microchip"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ff313c51-31ea-4939-8cfa-e2a07f8950eb")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description_1" "32-CHANNEL, W/OPEN DRAIN OUTPUTS, 220V44 PQFP 10x10x2.35mm TRAY | Microchip Technology Inc. HV5222PG-G"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2a8fcee7-648a-4756-8447-19d163434a29")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "COPYRIGHT" "Copyright (C) 2018 Accelerated Designs. All rights reserved"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c4286978-a00a-4403-bf87-d6df753da5a7")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Package" "PQFP-44 Microchip"
+		(property "Package" "PLCC-44"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18859,103 +18807,12 @@
 				)
 			)
 		)
-		(property "Price" "None"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9911205e-28f4-4edf-92d3-20053cb51647")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "BUILT_BY" "EMA_Jessica"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "99c8a908-50cd-4cd9-bc84-6cc6dd1ec03b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "SOURCELIBRARY" "Microchip_2019-08-23_19"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e325006a-74e2-4de3-a0e3-8356a1c4d835")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "SnapEDA_Link" "https://www.snapeda.com/parts/HV5222PG-G/Microchip+Technology/view-part/?ref=snap"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a481d359-c8ab-44a1-aba8-973bbf181fe5")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MP" "HV5222PG-G"
+		(property "MP" "HV5222PJ-G"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d5357af3-2cf6-4b19-91ba-0c0d934a5f35")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Purchase-URL" "https://www.snapeda.com/api/url_track_click_mouser/?unipart_id=114138&manufacturer=Microchip&part_name=HV5222PG-G&search_term=hv5222"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b8ff655f-22f6-4e9a-abb0-bb84a66c4ba0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Availability" "In Stock"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ecd3dee2-99de-4cad-83cf-4825c0808198")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MANUFACTURER_PART_NUMBER" "HV5222PG-G"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "46739cfa-d6fa-4dcd-8435-b6eaa9a6d785")
 			(effects
 				(font
 					(size 1 1)
@@ -25585,7 +25442,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "32-channel serial-to-parallel converter with 220V open-drain outputs, PLCC-44 (Microchip HV5222PJ-G)"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25594,19 +25451,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Check_prices" "https://www.snapeda.com/parts/HV5222PG-G/Microchip+Technology/view-part/?ref=eda"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fa9d9a21-e9b0-48f2-8c99-2e074e837a54")
-			(effects
-				(font
-					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -25624,46 +25468,7 @@
 				)
 			)
 		)
-		(property "VENDOR" "Microchip"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "84bfbbb1-41fc-4e66-b3e7-507358434810")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description_1" "32-CHANNEL, W/OPEN DRAIN OUTPUTS, 220V44 PQFP 10x10x2.35mm TRAY | Microchip Technology Inc. HV5222PG-G"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6925f7c3-4fb6-4efd-981c-52ae6b0be9c0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "COPYRIGHT" "Copyright (C) 2018 Accelerated Designs. All rights reserved"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "20069ebe-ceb0-4e02-bde2-4119ce1bddb4")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Package" "PQFP-44 Microchip"
+		(property "Package" "PLCC-44"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25676,103 +25481,12 @@
 				)
 			)
 		)
-		(property "Price" "None"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "13e58f1c-5edf-47fc-b419-905a04bdb734")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "BUILT_BY" "EMA_Jessica"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a7530b5c-2ef2-418f-b22a-8e30b78490bd")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "SOURCELIBRARY" "Microchip_2019-08-23_19"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8f0ea499-ebb7-4b79-a40c-e59d18569069")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "SnapEDA_Link" "https://www.snapeda.com/parts/HV5222PG-G/Microchip+Technology/view-part/?ref=snap"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d1d6ee71-766d-4927-acee-b74aa8471763")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MP" "HV5222PG-G"
+		(property "MP" "HV5222PJ-G"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9633ce14-7a2c-4c46-ae04-bc6f4e06ba96")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Purchase-URL" "https://www.snapeda.com/api/url_track_click_mouser/?unipart_id=114138&manufacturer=Microchip&part_name=HV5222PG-G&search_term=hv5222"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3d7af60d-ba33-4c0a-afac-d975b3c1902d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Availability" "In Stock"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c960f904-526e-4a3d-a516-da294d6a05fd")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MANUFACTURER_PART_NUMBER" "HV5222PG-G"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b42ef926-687e-47c8-9449-883bf0b56963")
 			(effects
 				(font
 					(size 1 1)
