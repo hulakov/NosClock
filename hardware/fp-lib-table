@@ -5,4 +5,5 @@
 	(lib (name "NosInputOutput")(type "KiCad")(uri "${NOSLIB_DIR}/NosInputOutput.pretty")(options "")(descr ""))
 	(lib (name "NosPackage")(type "KiCad")(uri "${NOSLIB_DIR}/NosPackage.pretty")(options "")(descr ""))
 	(lib (name "NosPower")(type "KiCad")(uri "${NOSLIB_DIR}/NosPower.pretty")(options "")(descr ""))
+	(lib (name "NosSense")(type "KiCad")(uri "${NOSLIB_DIR}/NosSense.pretty")(options "")(descr ""))
 )

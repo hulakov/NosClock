@@ -3,4 +3,5 @@
   (lib (name "nixies-us")(type "EAGLE")(uri "${KIPRJMOD}/3rdparty/Eagle-and-KiCAD-Nixie-Libs/nixies-us.lbr")(options "")(descr ""))
   (lib (name "NosDisplay")(type "KiCad")(uri "${NOSLIB_DIR}/NosDisplay.kicad_sym")(options "")(descr ""))
   (lib (name "NosPower")(type "KiCad")(uri "${NOSLIB_DIR}/NosPower.kicad_sym")(options "")(descr ""))
+  (lib (name "NosSense")(type "KiCad")(uri "${NOSLIB_DIR}/NosSense.kicad_sym")(options "")(descr ""))
 )
