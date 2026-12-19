@@ -28,14 +28,14 @@
         },
         "fab_line_width": 0.1,
         "fab_text_italic": false,
-        "fab_text_size_h": 1.0,
-        "fab_text_size_v": 1.0,
+        "fab_text_size_h": 0.8,
+        "fab_text_size_v": 0.8,
         "fab_text_thickness": 0.15,
         "fab_text_upright": false,
         "other_line_width": 0.1,
         "other_text_italic": false,
-        "other_text_size_h": 1.0,
-        "other_text_size_v": 1.0,
+        "other_text_size_h": 0.8,
+        "other_text_size_v": 0.8,
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
@@ -45,8 +45,8 @@
         },
         "silk_line_width": 0.1524,
         "silk_text_italic": false,
-        "silk_text_size_h": 0.8128,
-        "silk_text_size_v": 0.8128,
+        "silk_text_size_h": 0.8,
+        "silk_text_size_v": 0.8,
         "silk_text_thickness": 0.1524,
         "silk_text_upright": false,
         "zones": {
@@ -846,7 +846,7 @@
         "uuid": "5a46aee9-b968-477e-a4a1-4edba06163a3"
       }
     ],
-    "used_designators": "#FLG1-8,#PWR1-99,#PWR906,#PWR911,BT1,C1-37,D1-18,H1-4,J1-3,JP1,L1-2,NT1-8,NX1-6,Q1,R1-28,R30,SW1-2,TP_1-11,U1-10",
+    "used_designators": "#FLG1-8,#PWR1-104,#PWR906,#PWR911,BT1,C1-39,D1-18,H1-4,J1-3,JP1-4,L1-2,NT1-8,NX1-6,Q1,R1-30,SW1-2,TP_1-11,U1-10",
     "variants": []
   },
   "sheets": [

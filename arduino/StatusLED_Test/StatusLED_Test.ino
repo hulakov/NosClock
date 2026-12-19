@@ -1,9 +1,9 @@
 // First bring-up test for NosClock v3: the ESP32-C3 runs, the status LED blinks, the buttons work.
 //
-// Status LED: +3V3 -> R28 1K -> D18 -> GPIO4 (active LOW, GPIO4 also goes to test point TP_1)
+// Status LED: +3V3 -> R10 1K -> D5 -> GPIO4 (active LOW, GPIO4 also goes to test point TP_10)
 // Buttons:    SW1 = GPIO1 (BUTTON1), SW2 = GPIO0 (BUTTON2), to GND, internal pull-ups
 //
-// Runs from USB alone: solder JP2 (USB_5V) and keep JP3 open, no 12V needed.
+// Runs from USB alone: solder JP1 (USB_5V) and keep JP3 open, no 12V needed.
 //
 // Arduino IDE settings (ESP32 core):
 //   Board: "ESP32C3 Dev Module", USB CDC On Boot: "Enabled"
