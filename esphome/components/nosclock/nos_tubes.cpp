@@ -6,29 +6,19 @@
 
 namespace nosclock {
 
-// HV5222 control lines, level-shifted to 12 V by U401 (CD4504).
+// HV5222 control lines, level-shifted to 12 V by U4 (CD4504).
+// STR is tied to +12V on the board: the HV5222 has no output latches, and STR
+// low would turn all 32 outputs on whatever OE is (datasheet DS20005418B,
+// table 3-1). The outputs follow the shift register while OE (LAMPS_EN) is high.
 // LAMPS_EN (GPIO6) is the PWM brightness output, configured in YAML (ledc).
 static constexpr gpio_num_t PIN_CLK = GPIO_NUM_5;
 static constexpr gpio_num_t PIN_DATA = GPIO_NUM_7;
-static constexpr gpio_num_t PIN_STR = GPIO_NUM_10;
 
 void NosTubes::setup() {
   gpio_reset_pin(PIN_CLK);
   gpio_reset_pin(PIN_DATA);
   gpio_set_direction(PIN_CLK, GPIO_MODE_OUTPUT);
   gpio_set_direction(PIN_DATA, GPIO_MODE_OUTPUT);
-
-  // Keep the strobe low so the latches hold their contents while data is shifted.
-  gpio_reset_pin(PIN_STR);
-  gpio_set_direction(PIN_STR, GPIO_MODE_OUTPUT);
-  gpio_set_level(PIN_STR, 0);
-}
-
-void NosTubes::strobe() {
-  // STR high makes the latches transparent; the falling edge keeps the new data.
-  gpio_set_level(PIN_STR, 1);
-  esp_rom_delay_us(1);
-  gpio_set_level(PIN_STR, 0);
 }
 
 uint32_t NosTubes::get_single_digit_bit(int num, int pos) {
@@ -103,13 +93,12 @@ void NosTubes::update(esphome::ESPTime time_now, bool enabled, float brightness,
     m_last_brightness = brightness;
 
     if (enabled) {
-      // Turn off EN before shift to prevent ghosting
+      // The outputs follow the shift register live: blank them with EN while shifting
       tubes_en->set_level(0.0f);
 
       // Shift data (64 bits total)
       shift_out_32(get_3_digits(digits[3], digits[4], digits[5])); // Last 3 digits: min_1, sec_10, sec_1
       shift_out_32(get_3_digits(digits[0], digits[1], digits[2])); // First 3 digits: hour_10, hour_1, min_10
-      strobe();
 
       // Restore EN to active brightness
       tubes_en->set_level(brightness);

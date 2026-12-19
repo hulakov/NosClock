@@ -6573,7 +6573,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/20005418B.pdf"
+		(property "Datasheet" "kicad-embed://HV5222PJ.PDF"
 			(at 107.95 -5.08 0)
 			(hide yes)
 			(show_name no)

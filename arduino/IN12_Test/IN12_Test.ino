@@ -6,8 +6,8 @@
 //   GPIO5  = LAMPS_CLK
 //   GPIO6  = LAMPS_EN (PWM = brightness, low = tubes off)
 //   GPIO7  = LAMPS_DATAIN
-//   GPIO10 = LAMPS_STR (latch strobe)
-// Pin map of the v3 board; v2 boards use CLK = GPIO6, EN = GPIO10 and have STR tied to +12V.
+// STR is tied to +12V: the HV5222 has no latches, and STR low would turn all its outputs on.
+// Pin map of the v3 board; v2 boards use CLK = GPIO6, EN = GPIO10.
 // Bit mapping and shift order are the same as esphome/components/nosclock/nos_tubes.cpp.
 //
 // Needs 12 V on J104 (the 170 V boost runs from +12V, not from USB).
@@ -20,7 +20,6 @@
 constexpr int PIN_CLK = 5;
 constexpr int PIN_DATA = 7;
 constexpr int PIN_EN = 6;
-constexpr int PIN_STR = 10;
 
 constexpr int FIRST_DIGIT = 1;
 constexpr int LAST_DIGIT = 9;
@@ -64,12 +63,9 @@ void apply_brightness()
 // digits[0..5] = tube 1..6 from left to right
 void show(const int digits[6])
 {
-    analogWrite(PIN_EN, 0);  // blank while shifting to avoid ghosting
+    analogWrite(PIN_EN, 0);  // the outputs follow the shift register: blank them while shifting
     shift_out_32(three_digits(digits[3], digits[4], digits[5]));
     shift_out_32(three_digits(digits[0], digits[1], digits[2]));
-    digitalWrite(PIN_STR, HIGH);  // latch the shifted data
-    delayMicroseconds(1);
-    digitalWrite(PIN_STR, LOW);
     apply_brightness();
 }
 
@@ -110,8 +106,6 @@ void setup()
     pinMode(PIN_CLK, OUTPUT);
     pinMode(PIN_DATA, OUTPUT);
     pinMode(PIN_EN, OUTPUT);
-    pinMode(PIN_STR, OUTPUT);
-    digitalWrite(PIN_STR, LOW);
     digitalWrite(PIN_CLK, LOW);
     digitalWrite(PIN_DATA, LOW);
     analogWrite(PIN_EN, 0);

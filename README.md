@@ -14,7 +14,7 @@
 ## ✨ Key Features
 
 - **Flicker-Free High-Voltage Shift Register Driving**:
-  Uses dedicated high-voltage shift register drivers (**[HV5222PJ](https://ww1.microchip.com/downloads/en/DeviceDoc/20005847A.pdf)**) instead of traditional tube multiplexing. This removes display flicker completely and allows very low tube brightness, perfect for an unobtrusive night mode.
+  Uses dedicated high-voltage shift register drivers (**[HV5222PJ](https://www.microchip.com/en-us/product/HV5222)**) instead of traditional tube multiplexing. This removes display flicker completely and allows very low tube brightness, perfect for an unobtrusive night mode.
 
 - **Dual RGB LEDs per Digit & RGB Colons**:
   Each Nixie tube is lit from below by **two [SK6812 MINI](https://mouser.com/datasheet/2/737/SK6812MINI_REV02_EN-1501726.pdf) addressable RGB LEDs**, and every colon dot is an RGB LED (4 dots driven by the **[AW9523B](https://www.awinic.com/en/product-detail/AW9523B)** I2C driver). This enables [effects](#home-assistant) like *DigitSync*, *Scanner*, *ScannerDual*, and *ScannerSplit*.
@@ -43,7 +43,7 @@ NosClock uses a custom 2-layer PCB (144 × 60 mm) designed in **[KiCad](https://
   - [MP2307](https://www.monolithicpower.com/en/documentview/productdocument/index/doc_url/%2Fm%2Fp%2Fmp2307_r1.9.pdf) 3A synchronous buck converter: 12V → 5V.
   - [AP7361-33](https://www.diodes.com/assets/Datasheets/AP7361.pdf) 1A LDO regulator: 5V → 3.3V for the ESP32-C3 and logic.
 - **Display Driver & Logic**:
-  - 2x Microchip [HV5222PJ](https://ww1.microchip.com/downloads/en/DeviceDoc/20005847A.pdf) 32-channel high-voltage shift registers in PLCC-44 sockets.
+  - 2x Microchip [HV5222PJ](https://www.microchip.com/en-us/product/HV5222) 32-channel high-voltage shift registers in PLCC-44 sockets.
   - [CD4504](https://www.ti.com/lit/ds/symlink/cd4504b.pdf) CMOS hex level shifter and [SN74LV1T34](https://www.ti.com/lit/ds/symlink/sn74lv1t34.pdf) logic buffer.
 - **Timekeeping**: [DS3231MZ](https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231M.pdf) I2C Real-Time Clock with CR1220 battery backup and NTP synchronization.
 - **Sensors**:
@@ -115,22 +115,25 @@ Prices are in USD, checked on 2026-09-23. They are item prices only: shipping de
 | 20 | Tactile push button 6×6 mm, 9.5 mm tall | SW1, SW2 | 2 | — | — | — | — |
 | 21 | JST XH 2.54 2-pin (12 V input) | J3 | 1 | 1 × 10 sets | $0.94 | $0.94 | [buy](https://s.click.aliexpress.com/e/_c4mU6YRR) |
 | 22 | CR1220 SMD battery holder | BT1 | 1 | 1 × 10 pcs | $1.49 | $1.49 | [buy](https://s.click.aliexpress.com/e/_c4tPLXGV) |
-| 23 | Resistor kit 0603 (80 values × 50 pcs): 10R, 330R, 1K ×2, 4.7K ×3, 5.1K ×2, 6.8K, 7.5K, 10K ×4, 30K, 47K, 100K, 150K | R1–R15, R17, R18, R20, R28 | 19 | 1 kit | $5.62 | $5.62 | [buy](https://s.click.aliexpress.com/e/_c2JDtiGD) |
+| 23 | Resistor kit 0603 (80 values × 50 pcs): 10R, 330R, 1K ×2, 4.7K ×3, 5.1K ×2, 6.8K, 7.5K, 10K ×5, 30K, 47K, 100K, 150K | R1–R15, R17, R18, R20, R28, R30 | 20 | 1 kit | $5.62 | $5.62 | [buy](https://s.click.aliexpress.com/e/_c2JDtiGD) |
 | 24 | Resistor 1206 20K | R22–R27 | 6 | 1 × 100 pcs | $2.25 | $2.25 | [buy](https://s.click.aliexpress.com/e/_c3f9k8vb) |
 | 25 | Resistor 1206 340K 1% | R16, R29 | 2 | — | — | — | — |
 | 26 | Resistor 2512 0.25R (R250) | R19, R21 | 2 | 1 × 20 pcs | $0.55 | $0.55 | [buy](https://s.click.aliexpress.com/e/_c42NNZqh) |
 | 27 | Capacitor 0603 100nF 50V | 24 positions | 24 | 1 × 200 pcs | $2.10 | $2.10 | [buy](https://s.click.aliexpress.com/e/_c3ccEhY9) |
 | 28 | Capacitor kit 0603 (16 values × 20 pcs): 1nF ×2, 10nF, 100pF | C22, C23, C8, C19 | 4 | 1 kit | $2.35 | $2.35 | [buy](https://s.click.aliexpress.com/e/_c3myvgN3) |
 | 29 | Capacitor 0603 3.9nF 50V | C17 | 1 | 1 × 100 pcs | $1.50 | $1.50 | [buy](https://s.click.aliexpress.com/e/_c4WOeHQD) |
-| 30 | Capacitor 0805 10uF | C3, C11–C13, C39 | 5 | 1 × 100 pcs | $1.22 | $1.22 | [buy](https://s.click.aliexpress.com/e/_c34ZUVWt) |
-| 31 | Capacitor 0805 22uF | C14, C15 | 2 | 1 × 100 pcs | $1.75 | $1.75 | [buy](https://s.click.aliexpress.com/e/_c3dSRT0z) |
-| 32 | Capacitor 0805 1uF | C4 | 1 | 1 × 100 pcs | $1.03 | $1.03 | [buy](https://s.click.aliexpress.com/e/_c2I0ySdj) |
-| 33 | Electrolytic capacitor 4.7uF 400V (D10 mm, P5 mm) | C20 | 1 | 1 × 20 pcs | $0.88 | $0.88 | [buy](https://s.click.aliexpress.com/e/_c3bL90ut) |
-| 34 | Electrolytic capacitor 220uF 35V (D6.3 mm, P2.5 mm) | C21 | 1 | 1 × 20 pcs | $3.79 | $3.79 | [buy](https://s.click.aliexpress.com/e/_c3tpnO1T) |
+| 30 | Capacitor 0805 10uF, **10V or more** (on 5V and 3.3V) | C3, C11, C39 | 3 | 1 × 100 pcs | $1.22 | $1.22 | [buy](https://s.click.aliexpress.com/e/_c34ZUVWt) |
+| 31 | Capacitor 0805 10uF, **25V or more**, X5R/X7R (on 12V) | C12, C13 | 2 | — | — | — | — |
+| 32 | Capacitor 0805 22uF, **10V or more** | C14, C15 | 2 | 1 × 100 pcs | $1.75 | $1.75 | [buy](https://s.click.aliexpress.com/e/_c3dSRT0z) |
+| 33 | Capacitor 0805 1uF | C4 | 1 | 1 × 100 pcs | $1.03 | $1.03 | [buy](https://s.click.aliexpress.com/e/_c2I0ySdj) |
+| 34 | Electrolytic capacitor 4.7uF 400V (D10 mm, P5 mm) | C20 | 1 | 1 × 20 pcs | $0.88 | $0.88 | [buy](https://s.click.aliexpress.com/e/_c3bL90ut) |
+| 35 | Electrolytic capacitor 220uF 35V (D6.3 mm, P2.5 mm) | C21 | 1 | 1 × 20 pcs | $3.79 | $3.79 | [buy](https://s.click.aliexpress.com/e/_c3tpnO1T) |
 
 **Components total: $76.86**
 
 Rows marked "—" have no link yet and are not included in the total.
+
+Ceramic capacitors lose much of their capacitance at DC voltage (DC bias), and the closer to their rating, the more they lose. A 10uF 0805 rated 25V keeps only about 3uF at 12V. Never use 10V parts for `C12` and `C13`: they sit on the 12V input.
 
 The solder jumpers `JP1`–`JP4` are bare pads on the PCB: you only need solder for them.
 
@@ -273,7 +276,7 @@ From now on the board always runs from 12V. You can still connect USB to flash i
 
 Unplug 12V and wait for the 170V to discharge.
 
-Solder: the level shifter `U4` (CD4504) with `C6`, `C7`, the HV5222 sockets `U9`, `U10` with `C24`, `C31`, the anode resistors `R22`–`R27`, and the tubes `NX1`–`NX6`. Insert the HV5222 chips into the sockets, with the bevelled corner matching the socket.
+Solder: the level shifter `U4` (CD4504) with `C6`, `C7`, the pull-down `R30`, the HV5222 sockets `U9`, `U10` with `C24`, `C31`, the anode resistors `R22`–`R27`, and the tubes `NX1`–`NX6`. Insert the HV5222 chips into the sockets, with the bevelled corner matching the socket.
 
 Test: connect 12V and USB, flash [`IN12_Test`](arduino/IN12_Test/IN12_Test.ino). All six tubes show the same digit, stepping 1…9. Check that every digit of every tube lights fully. Send a number 0–100 in the serial monitor to change the brightness.
 
