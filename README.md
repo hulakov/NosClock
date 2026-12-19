@@ -26,7 +26,7 @@
   Time is synchronized via **[NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol)** over Wi-Fi. When offline or after a power loss, the onboard Real-Time Clock (**[DS3231MZ](https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231M.pdf)**) with a CR1220 backup battery keeps the time.
 
 - **Expandable I2C Sensor Interface**:
-  A 4-pin I2C connector (`J103`) lets you add sensors such as the **[Sensirion SCD4x](https://sensirion.com/media/documents/48C4B71E/66432D15/Sensirion_CO2_Sensors_SCD4x_Datasheet.pdf)** CO2, temperature, and humidity sensor.
+  A 4-pin I2C connector (`J2`) lets you add sensors such as the **[Sensirion SCD4x](https://sensirion.com/media/documents/48C4B71E/66432D15/Sensirion_CO2_Sensors_SCD4x_Datasheet.pdf)** CO2, temperature, and humidity sensor.
 
 ---
 
@@ -48,12 +48,13 @@ NosClock uses a custom 2-layer PCB (144 × 60 mm) designed in **[KiCad](https://
 - **Timekeeping**: [DS3231MZ](https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231M.pdf) I2C Real-Time Clock with CR1220 battery backup and NTP synchronization.
 - **Sensors**:
   - Sensirion [SCD4x / SCD41](https://sensirion.com/media/documents/48C4B71E/66432D15/Sensirion_CO2_Sensors_SCD4x_Datasheet.pdf) CO2, temperature, and humidity sensor (optional, I2C address `0x62`).
-  - Dallas [DS18B20](https://datasheets.maximintegrated.com/en/ds/DS18B20.pdf) 1-Wire temperature sensor on GPIO2.
 - **RGB Backlight**: 12x [SK6812MINI](https://mouser.com/datasheet/2/737/SK6812MINI_REV02_EN-1501726.pdf) addressable RGB LEDs under the tubes, plus 4x RGB colon LEDs driven by an [AW9523B](https://www.awinic.com/en/product-detail/AW9523B) I2C LED driver.
-- **Button**: push button on GPIO21 (toggles the display on/off).
+- **Buttons**: `SW2` on GPIO0 turns the display on or off; `SW1` on GPIO1 is free for your own automations.
+- **Status LED**: `D18` on GPIO4 (lights when the pin is low), shows that the ESP32 is running.
 - **Power & Connectivity**:
-  - 12V DC input via 2-pin JST-XH connector (`J104`), see [power adapter](#you-will-also-need).
-  - USB-C connector (`J101`) for flashing the firmware.
+  - 12V DC input via 2-pin JST-XH connector (`J3`), see [power adapter](#you-will-also-need).
+  - USB-C connector (`J1`) for flashing the firmware. In normal use the board does not take power from USB.
+  - Solder jumpers `JP2`–`JP4` connect the power blocks one at a time during [assembly](#step-3--solder-the-board).
 
 Schematics and PCB layout (KiCad): [`hardware/`](hardware/).
 
@@ -92,56 +93,81 @@ Prices are in USD, checked on 2026-09-23. They are item prices only: shipping de
 
 | # | Part | Reference | Needed | Order | Lot Price | Total | Link |
 |---|---|---|---|---|---|---|---|
-| 1 | ESP32-C3-MINI-1 (N4) | U101 | 1 | 1 × 1 pc | $2.73 | $2.73 | [buy](https://s.click.aliexpress.com/e/_c3xMgjCH) |
-| 2 | DS3231MZ SOIC-8 | U103 | 1 | 1 × 2 pcs | $5.22 | $5.22 | [buy](https://s.click.aliexpress.com/e/_c3K8PI7B) |
-| 3 | AP7361-33ER-13 SOT-223 | U201 | 1 | 1 × 10 pcs | $6.95 | $6.95 | [buy](https://s.click.aliexpress.com/e/_c3g1RG4p) |
-| 4 | MP2307DN-LF-Z SOIC-8 | U202 | 1 | 1 × 5 pcs | $2.02 | $2.02 | [buy](https://s.click.aliexpress.com/e/_c3VXoHP7) |
-| 5 | UC3843A SOIC-8 | U301 | 1 | 1 × 10 pcs | $1.62 | $1.62 | [buy](https://s.click.aliexpress.com/e/_c2Jymwnr) |
-| 6 | CD4504BPWR TSSOP-16 | U401 | 1 | 1 × 5 pcs | $2.22 | $2.22 | [buy](https://s.click.aliexpress.com/e/_c3nhAJI1) |
-| 7 | SN74LV1T34DBVR SOT-23-5 | U402 | 1 | 1 × 10 pcs | $2.27 | $2.27 | [buy](https://s.click.aliexpress.com/e/_c4NBrHu5) |
-| 8 | HV5222PJ PLCC-44 | U501, U601 | 2 | 2 × 1 pc | $3.68 | $7.36 | [buy](https://s.click.aliexpress.com/e/_c4b2e8wd) |
-| 9 | PLCC-44 SMD socket | U501, U601 | 2 | 1 × 5 pcs | $1.42 | $1.42 | [buy](https://s.click.aliexpress.com/e/_c301jgO5) |
-| 10 | AW9523BTQR QFN-24 | U701 | 1 | 1 × 5 pcs | $1.54 | $1.54 | [buy](https://s.click.aliexpress.com/e/_c37MUf2v) |
-| 11 | FQD12N20L TO-252 | Q301 | 1 | 1 × 10 pcs | $2.14 | $2.14 | [buy](https://s.click.aliexpress.com/e/_c3Ir5ABP) |
-| 12 | ES1J SMA | D301 | 1 | 1 × 50 pcs | $0.38 | $0.38 | [buy](https://s.click.aliexpress.com/e/_c4tBW6Tn) |
-| 13 | SK6812MINI 3535 ("BL" variant) | D501–D506, D601–D606 | 12 | 1 × 50 pcs | $5.63 | $5.63 | [buy](https://s.click.aliexpress.com/e/_c4mkH7AZ) |
-| 14 | RGB LED 5 mm, 4-pin, common anode (Diffused A) | D701–D704 | 4 | 1 × 20 pcs | $1.36 | $1.36 | [buy](https://s.click.aliexpress.com/e/_c4UarZrj) |
-| 15 | Inductor 10 µH, 0630 | L201 | 1 | 1 × 10 pcs | $1.53 | $1.53 | [buy](https://s.click.aliexpress.com/e/_c2QJm98H) |
-| 16 | Inductor 100 µH, 1040 (10×10×4 mm) | L301 | 1 | 1 × 5 pcs | $0.98 | $0.98 | [buy](https://s.click.aliexpress.com/e/_c3tJ6fpJ) |
-| 17 | USB-C 16P TYPE-C-31-M-12 | J101 | 1 | 1 × 20 pcs | $5.17 | $5.17 | [buy](https://s.click.aliexpress.com/e/_c3UiLAeN) |
-| 18 | JST PH 2.0 2-pin (with cable) | J102 | 1 | 1 × 10 sets | $1.18 | $1.18 | [buy](https://s.click.aliexpress.com/e/_c4LT5JFT) |
-| 19 | PicoBlade 1.25 mm 4-pin, vertical SMD | J103 | 1 | 1 × 20 pcs | $0.85 | $0.85 | [buy](https://s.click.aliexpress.com/e/_c3mqOP8z) |
-| 20 | JST XH 2.54 2-pin (12 V input) | J104 | 1 | 1 × 10 sets | $0.94 | $0.94 | [buy](https://s.click.aliexpress.com/e/_c4mU6YRR) |
-| 21 | CR1220 SMD battery holder | BT101 | 1 | 1 × 10 pcs | $1.49 | $1.49 | [buy](https://s.click.aliexpress.com/e/_c4tPLXGV) |
-| 22 | Resistor kit 0603 (80 values × 50 pcs): 10R, 330R, 1K, 4.7K ×3, 5.1K ×2, 6.8K, 7.5K, 10K ×2, 30K, 47K, 100K, 150K | R101–R307, R401, R701 | 17 | 1 kit | $5.62 | $5.62 | [buy](https://s.click.aliexpress.com/e/_c2JDtiGD) |
-| 23 | Resistor 1206 20K | R501–R503, R601–R603 | 6 | 1 × 100 pcs | $2.25 | $2.25 | [buy](https://s.click.aliexpress.com/e/_c3f9k8vb) |
-| 24 | Resistor 1206 680K | R303 | 1 | 1 × 100 pcs | $1.54 | $1.54 | [buy](https://s.click.aliexpress.com/e/_c4BS86Sl) |
-| 25 | Resistor 2512 0.25R (R250) | R306, R308 | 2 | 1 × 20 pcs | $0.55 | $0.55 | [buy](https://s.click.aliexpress.com/e/_c42NNZqh) |
-| 26 | Capacitor 0603 100nF 50V | 23 positions | 23 | 1 × 200 pcs | $2.10 | $2.10 | [buy](https://s.click.aliexpress.com/e/_c3ccEhY9) |
-| 27 | Capacitor kit 0603 (16 values × 20 pcs): 1nF ×2, 10nF, 100pF | C305, C306, C201, C302 | 4 | 1 kit | $2.35 | $2.35 | [buy](https://s.click.aliexpress.com/e/_c3myvgN3) |
-| 28 | Capacitor 0603 3.9nF 50V | C210 | 1 | 1 × 100 pcs | $1.50 | $1.50 | [buy](https://s.click.aliexpress.com/e/_c4WOeHQD) |
-| 29 | Capacitor 0805 10uF | C204–C206, C702 | 4 | 1 × 100 pcs | $1.22 | $1.22 | [buy](https://s.click.aliexpress.com/e/_c34ZUVWt) |
-| 30 | Capacitor 0805 22uF | C207, C208 | 2 | 1 × 100 pcs | $1.75 | $1.75 | [buy](https://s.click.aliexpress.com/e/_c3dSRT0z) |
-| 31 | Capacitor 0805 1uF | C102 | 1 | 1 × 100 pcs | $1.03 | $1.03 | [buy](https://s.click.aliexpress.com/e/_c2I0ySdj) |
-| 32 | Electrolytic capacitor 4.7uF 400V (D10 mm, P5 mm) | C303 | 1 | 1 × 20 pcs | $0.88 | $0.88 | [buy](https://s.click.aliexpress.com/e/_c3bL90ut) |
-| 33 | Electrolytic capacitor 220uF 35V (D6.3 mm, P2.5 mm) | C304 | 1 | 1 × 20 pcs | $3.79 | $3.79 | [buy](https://s.click.aliexpress.com/e/_c3tpnO1T) |
+| 1 | ESP32-C3-MINI-1 (N4) | U1 | 1 | 1 × 1 pc | $2.73 | $2.73 | [buy](https://s.click.aliexpress.com/e/_c3xMgjCH) |
+| 2 | DS3231MZ SOIC-8 | U3 | 1 | 1 × 2 pcs | $5.22 | $5.22 | [buy](https://s.click.aliexpress.com/e/_c3K8PI7B) |
+| 3 | AP7361-33ER-13 SOT-223 | U6 | 1 | 1 × 10 pcs | $6.95 | $6.95 | [buy](https://s.click.aliexpress.com/e/_c3g1RG4p) |
+| 4 | MP2307DN-LF-Z SOIC-8 | U7 | 1 | 1 × 5 pcs | $2.02 | $2.02 | [buy](https://s.click.aliexpress.com/e/_c3VXoHP7) |
+| 5 | UC3843A SOIC-8 | U8 | 1 | 1 × 10 pcs | $1.62 | $1.62 | [buy](https://s.click.aliexpress.com/e/_c2Jymwnr) |
+| 6 | CD4504BPWR TSSOP-16 | U4 | 1 | 1 × 5 pcs | $2.22 | $2.22 | [buy](https://s.click.aliexpress.com/e/_c3nhAJI1) |
+| 7 | SN74LV1T34DBVR SOT-23-5 | U5 | 1 | 1 × 10 pcs | $2.27 | $2.27 | [buy](https://s.click.aliexpress.com/e/_c4NBrHu5) |
+| 8 | HV5222PJ PLCC-44 | U9, U10 | 2 | 2 × 1 pc | $3.68 | $7.36 | [buy](https://s.click.aliexpress.com/e/_c4b2e8wd) |
+| 9 | PLCC-44 SMD socket | U9, U10 | 2 | 1 × 5 pcs | $1.42 | $1.42 | [buy](https://s.click.aliexpress.com/e/_c301jgO5) |
+| 10 | AW9523BTQR QFN-24 | U2 | 1 | 1 × 5 pcs | $1.54 | $1.54 | [buy](https://s.click.aliexpress.com/e/_c37MUf2v) |
+| 11 | FQD12N20L TO-252 | Q1 | 1 | 1 × 10 pcs | $2.14 | $2.14 | [buy](https://s.click.aliexpress.com/e/_c3Ir5ABP) |
+| 12 | ES1J SMA | D5 | 1 | 1 × 50 pcs | $0.38 | $0.38 | [buy](https://s.click.aliexpress.com/e/_c4tBW6Tn) |
+| 13 | SK6812MINI 3535 ("BL" variant), [see the pinout note](#sk6812mini-pinout) | D6–D17 | 12 | 1 × 50 pcs | $5.63 | $5.63 | [buy](https://s.click.aliexpress.com/e/_c4mkH7AZ) |
+| 14 | RGB LED 5 mm, 4-pin, common anode (Diffused A) | D1–D4 | 4 | 1 × 20 pcs | $1.36 | $1.36 | [buy](https://s.click.aliexpress.com/e/_c4UarZrj) |
+| 15 | LED 0805, any color (status) | D18 | 1 | — | — | — | — |
+| 16 | Inductor 10 µH, 0630 | L1 | 1 | 1 × 10 pcs | $1.53 | $1.53 | [buy](https://s.click.aliexpress.com/e/_c2QJm98H) |
+| 17 | Inductor 100 µH, 1040 (10×10×4 mm) | L2 | 1 | 1 × 5 pcs | $0.98 | $0.98 | [buy](https://s.click.aliexpress.com/e/_c3tJ6fpJ) |
+| 18 | USB-C 16P TYPE-C-31-M-12 | J1 | 1 | 1 × 20 pcs | $5.17 | $5.17 | [buy](https://s.click.aliexpress.com/e/_c3UiLAeN) |
+| 19 | PicoBlade 1.25 mm 4-pin, vertical SMD | J2 | 1 | 1 × 20 pcs | $0.85 | $0.85 | [buy](https://s.click.aliexpress.com/e/_c3mqOP8z) |
+| 20 | Tactile push button 6×6 mm, 9.5 mm tall | SW1, SW2 | 2 | — | — | — | — |
+| 21 | JST XH 2.54 2-pin (12 V input) | J3 | 1 | 1 × 10 sets | $0.94 | $0.94 | [buy](https://s.click.aliexpress.com/e/_c4mU6YRR) |
+| 22 | CR1220 SMD battery holder | BT1 | 1 | 1 × 10 pcs | $1.49 | $1.49 | [buy](https://s.click.aliexpress.com/e/_c4tPLXGV) |
+| 23 | Resistor kit 0603 (80 values × 50 pcs): 10R, 330R, 1K ×2, 4.7K ×3, 5.1K ×2, 6.8K, 7.5K, 10K ×4, 30K, 47K, 100K, 150K | R1–R15, R17, R18, R20, R28 | 19 | 1 kit | $5.62 | $5.62 | [buy](https://s.click.aliexpress.com/e/_c2JDtiGD) |
+| 24 | Resistor 1206 20K | R22–R27 | 6 | 1 × 100 pcs | $2.25 | $2.25 | [buy](https://s.click.aliexpress.com/e/_c3f9k8vb) |
+| 25 | Resistor 1206 340K 1% | R16, R29 | 2 | — | — | — | — |
+| 26 | Resistor 2512 0.25R (R250) | R19, R21 | 2 | 1 × 20 pcs | $0.55 | $0.55 | [buy](https://s.click.aliexpress.com/e/_c42NNZqh) |
+| 27 | Capacitor 0603 100nF 50V | 24 positions | 24 | 1 × 200 pcs | $2.10 | $2.10 | [buy](https://s.click.aliexpress.com/e/_c3ccEhY9) |
+| 28 | Capacitor kit 0603 (16 values × 20 pcs): 1nF ×2, 10nF, 100pF | C22, C23, C8, C19 | 4 | 1 kit | $2.35 | $2.35 | [buy](https://s.click.aliexpress.com/e/_c3myvgN3) |
+| 29 | Capacitor 0603 3.9nF 50V | C17 | 1 | 1 × 100 pcs | $1.50 | $1.50 | [buy](https://s.click.aliexpress.com/e/_c4WOeHQD) |
+| 30 | Capacitor 0805 10uF | C3, C11–C13, C39 | 5 | 1 × 100 pcs | $1.22 | $1.22 | [buy](https://s.click.aliexpress.com/e/_c34ZUVWt) |
+| 31 | Capacitor 0805 22uF | C14, C15 | 2 | 1 × 100 pcs | $1.75 | $1.75 | [buy](https://s.click.aliexpress.com/e/_c3dSRT0z) |
+| 32 | Capacitor 0805 1uF | C4 | 1 | 1 × 100 pcs | $1.03 | $1.03 | [buy](https://s.click.aliexpress.com/e/_c2I0ySdj) |
+| 33 | Electrolytic capacitor 4.7uF 400V (D10 mm, P5 mm) | C20 | 1 | 1 × 20 pcs | $0.88 | $0.88 | [buy](https://s.click.aliexpress.com/e/_c3bL90ut) |
+| 34 | Electrolytic capacitor 220uF 35V (D6.3 mm, P2.5 mm) | C21 | 1 | 1 × 20 pcs | $3.79 | $3.79 | [buy](https://s.click.aliexpress.com/e/_c3tpnO1T) |
 
-**Components total: $79.58**
+**Components total: $76.86**
+
+Rows marked "—" have no link yet and are not included in the total.
+
+The solder jumpers `JP1`–`JP4` are bare pads on the PCB: you only need solder for them.
+
+#### SK6812MINI pinout
+
+> [!WARNING]
+> The backlight LEDs `D6`–`D17` sold in the [linked listing](https://s.click.aliexpress.com/e/_c4mkH7AZ) do **not** use the pin order from the official [SK6812MINI datasheet](https://mouser.com/datasheet/2/737/SK6812MINI_REV02_EN-1501726.pdf). The PCB is made for the LEDs from the listing:
+>
+> | Pin | Linked listing (PCB) | Official datasheet |
+> |---|---|---|
+> | 1 | VDD | DOUT |
+> | 2 | DOUT | VSS (GND) |
+> | 3 | VSS (GND) | DIN |
+> | 4 | DIN | VDD |
+>
+> The pins are in the same order around the LED, just shifted by one. A part that follows the official datasheet is the same LED turned by 90°.
+>
+> - The marked corner of each LED footprint on the PCB is **pad 3, GND**.
+> - Before you solder, find the GND pin on your LEDs (from the seller's drawing, or with a multimeter in diode mode) and put it on that corner.
+> - If you buy the LEDs from another seller, check their pinout first.
+> - Solder `D6` first (it is the first LED in the chain) and test it with [`SK6812_Test`](arduino/SK6812_Test/SK6812_Test.ino) before you solder the other eleven.
+
 
 #### Grand Total
 
 | | Total |
 |---|---|
 | Nixie tubes | $102.60 |
-| Components | $79.58 |
-| **Grand total (excluding shipping)** | **$182.18** |
+| Components | $76.86 |
+| **Grand total (excluding shipping)** | **$179.46** |
 
 #### You will also need
 
-- A **12 V DC power adapter** (at least 1 A). Connect it to the JST XH connector from [row 20](#components).
+- A **12 V DC power adapter** (at least 1 A). Connect it to the JST XH connector from [row 21](#components).
 - A **CR1220 coin cell battery** for the [clock backup](#-technical-specifications) (keeps the time when the power is off).
 - A **USB-C data cable** for flashing the firmware (a charge-only cable will not work).
-- *(Optional)* A **Sensirion SCD41** module with a 4-pin PicoBlade 1.25 mm cable if you want CO2, temperature and humidity readings ([datasheet](https://sensirion.com/media/documents/48C4B71E/66432D15/Sensirion_CO2_Sensors_SCD4x_Datasheet.pdf)). It plugs into `J103`.
+- *(Optional)* A **Sensirion SCD41** module with a 4-pin PicoBlade 1.25 mm cable if you want CO2, temperature and humidity readings ([datasheet](https://sensirion.com/media/documents/48C4B71E/66432D15/Sensirion_CO2_Sensors_SCD4x_Datasheet.pdf)). It plugs into `J2`.
 
 ---
 
@@ -194,7 +220,7 @@ Measure voltages against one of the `GND` test points.
 
 #### 3.1 ESP32 and USB
 
-Solder: `J1` (USB-C), `R6`, `R7`, `U6` with `C9`, `C10`, `C11`, `U1` (ESP32-C3) with `C1`, `R1`, `C4`, `R2`, `R3`, `R4`, the status LED `D18` with `R28`, and the buttons `SW1`, `SW2`. Bridge `JP2`. Leave `JP1` open.
+Solder: `J1` (USB-C), `R6`, `R7`, `U6` with `C9`, `C10`, `C11`, `U1` (ESP32-C3) with `C1`, `C39`, `R1`, `C4`, `R2`, `R3`, `R4`, the status LED `D18` with `R28`, and the buttons `SW1`, `SW2`. Bridge `JP2`. Leave `JP1` open.
 
 Test:
 1. Plug in USB. Check about 5V on test point `5V` and 3.3V on `3V3`.
@@ -217,7 +243,7 @@ Test: flash [`AW9523B_Test`](arduino/AW9523B_Test/AW9523B_Test.ino). Each colon 
 
 #### 3.4 Tube backlight
 
-Solder: `U5` (SN74LV1T34), `R8`, the SK6812MINI LEDs `D6`–`D17` with their capacitors `C25`–`C30` and `C32`–`C37`.
+Solder: `U5` (SN74LV1T34), `R8`, the SK6812MINI LEDs `D6`–`D17` with their capacitors `C25`–`C30` and `C32`–`C37`. Check the LED orientation first: see [SK6812MINI pinout](#sk6812mini-pinout). Solder `D6` first (it is the first LED in the chain), test it, then solder the rest.
 
 Test: flash [`SK6812_Test`](arduino/SK6812_Test/SK6812_Test.ino). One LED at a time runs through all twelve in red, green and blue. Keep the brightness low: at full white the LEDs draw more than a USB port can give.
 
@@ -323,9 +349,10 @@ To install future updates, click **⋮ → Install → Wirelessly** on the `nosc
 
 The clock gets the time from the internet over Wi-Fi. When there is no internet, it keeps time with its built-in battery-backed clock.
 
-#### Button
+#### Buttons
 
-- **Press**: turns the tubes and the backlight on or off.
+- **`SW2`**: turns the tubes and the backlight on or off.
+- **`SW1`**: does nothing by itself. It shows up in Home Assistant as **Button 2**, so you can use it in your automations.
 
 #### Home Assistant
 
@@ -335,7 +362,7 @@ Go to **[Settings → Devices & services](https://my.home-assistant.io/redirect/
 - **Backlight** (light): the color and brightness of the RGB lights under the tubes.
 - **Dots** (light): the color and brightness of the colon dots.
 - **Display Effect** (select): the backlight effect. The options are `Solid`, `Static`, `DigitSync`, `Scanner`, `ScannerDual`, `ScannerSplit`, and `Cycle`.
-- **Sensors**: Temperature. With the [optional SCD41 module](#you-will-also-need) you also get CO2, Ambient Temperature, Ambient Humidity, and **High CO2 Alert** (turns on above 1500 ppm).
+- **Sensors**: with the [optional SCD41 module](#you-will-also-need) you get CO2, Ambient Temperature, Ambient Humidity, and **High CO2 Alert** (turns on above 1500 ppm).
 
 You can also open the clock's web page at [http://nosclock.local](http://nosclock.local).
 
