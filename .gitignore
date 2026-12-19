@@ -6,3 +6,4 @@
 .history
 .bak
 /esphome/components/nosclock/__pycache__/
+/hardware/production/backups
