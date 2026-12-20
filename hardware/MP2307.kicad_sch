@@ -2274,7 +2274,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "034506e9-d55c-415e-be26-080b5f822cb7")
-		(property "Reference" "C12"
+		(property "Reference" "C13"
 			(at 238.76 80.0099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2437,7 +2437,7 @@
 		(instances
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "C12")
+					(reference "C13")
 					(unit 1)
 				)
 			)
@@ -2454,7 +2454,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "050ac6b4-21fe-4217-b571-777ce277a10b")
-		(property "Reference" "C18"
+		(property "Reference" "C19"
 			(at 113.03 94.742 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2623,7 +2623,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "C18")
+					(reference "C19")
 					(unit 1)
 				)
 			)
@@ -2641,7 +2641,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "07651289-a159-4e79-b521-c86854afc824")
-		(property "Reference" "#PWR068"
+		(property "Reference" "#PWR070"
 			(at 105.41 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -2707,7 +2707,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "#PWR068")
+					(reference "#PWR070")
 					(unit 1)
 				)
 			)
@@ -2724,7 +2724,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "080f5087-3479-498b-9704-3c286c3d26cd")
-		(property "Reference" "R11"
+		(property "Reference" "R13"
 			(at 86.36 70.104 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2891,7 +2891,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "R11")
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -2909,7 +2909,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0e2e762f-bf64-4d61-9e28-c6f25a8ebdcf")
-		(property "Reference" "#PWR067"
+		(property "Reference" "#PWR069"
 			(at 80.01 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -2975,7 +2975,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "#PWR067")
+					(reference "#PWR069")
 					(unit 1)
 				)
 			)
@@ -2993,7 +2993,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "10caff3a-e11f-4095-97cb-b481327d2fcf")
-		(property "Reference" "C9"
+		(property "Reference" "C10"
 			(at 127 67.31 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3160,7 +3160,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "C9")
+					(reference "C10")
 					(unit 1)
 				)
 			)
@@ -3363,7 +3363,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "264f6036-dbc0-4e1a-979d-2baf349cb8c0")
-		(property "Reference" "C13"
+		(property "Reference" "C14"
 			(at 43.18 85.0899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3532,7 +3532,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "C13")
+					(reference "C14")
 					(unit 1)
 				)
 			)
@@ -3921,7 +3921,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "44d5d40e-d788-43cb-999b-d8e7b63cffca")
-		(property "Reference" "C11"
+		(property "Reference" "C12"
 			(at 224.79 80.0099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4084,7 +4084,7 @@
 		(instances
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "C11")
+					(reference "C12")
 					(unit 1)
 				)
 			)
@@ -4101,7 +4101,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4a812d52-fd19-47ab-9256-a995e1a67f85")
-		(property "Reference" "R14"
+		(property "Reference" "R16"
 			(at 114.808 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4268,7 +4268,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "R14")
+					(reference "R16")
 					(unit 1)
 				)
 			)
@@ -4285,7 +4285,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6433ad94-3bf8-4eed-b946-403f9dabc053")
-		(property "Reference" "R13"
+		(property "Reference" "R15"
 			(at 120.142 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4452,7 +4452,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "R13")
+					(reference "R15")
 					(unit 1)
 				)
 			)
@@ -4549,7 +4549,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8295f489-b63a-4842-b0ac-28cb78271b3a")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR068"
 			(at 210.82 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -4609,7 +4609,7 @@
 		(instances
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "#PWR066")
+					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -4627,7 +4627,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "880772ac-4fcd-460b-a6dc-7bf6ee69b9e5")
-		(property "Reference" "U6"
+		(property "Reference" "U7"
 			(at 210.82 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4791,7 +4791,7 @@
 		(instances
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "U6")
+					(reference "U7")
 					(unit 1)
 				)
 			)
@@ -4809,7 +4809,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a154d186-9e7c-4fd6-b36e-13803b57db1b")
-		(property "Reference" "#PWR070"
+		(property "Reference" "#PWR072"
 			(at 124.46 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -4875,7 +4875,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "#PWR070")
+					(reference "#PWR072")
 					(unit 1)
 				)
 			)
@@ -5158,7 +5158,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ae8a5188-0e84-4c00-b078-f1a5b265bded")
-		(property "Reference" "C14"
+		(property "Reference" "C15"
 			(at 66.04 85.0899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5327,7 +5327,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "C14")
+					(reference "C15")
 					(unit 1)
 				)
 			)
@@ -5423,7 +5423,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bb0fd415-f6e1-448c-86b2-a3074aabb98b")
-		(property "Reference" "#PWR069"
+		(property "Reference" "#PWR071"
 			(at 110.49 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -5489,7 +5489,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "#PWR069")
+					(reference "#PWR071")
 					(unit 1)
 				)
 			)
@@ -5507,7 +5507,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c5792570-f375-4c98-989b-660b0822508d")
-		(property "Reference" "C16"
+		(property "Reference" "C17"
 			(at 179.07 90.1699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5676,7 +5676,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "C16")
+					(reference "C17")
 					(unit 1)
 				)
 			)
@@ -5694,7 +5694,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d230e4d7-c5a6-4aae-8069-fe22c9ed4bf1")
-		(property "Reference" "C10"
+		(property "Reference" "C11"
 			(at 196.85 80.0099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5857,7 +5857,7 @@
 		(instances
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "C10")
+					(reference "C11")
 					(unit 1)
 				)
 			)
@@ -5875,7 +5875,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d3175221-0753-45cc-a971-b2a51dcd7657")
-		(property "Reference" "C17"
+		(property "Reference" "C18"
 			(at 83.82 93.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6044,7 +6044,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "C17")
+					(reference "C18")
 					(unit 1)
 				)
 			)
@@ -6061,7 +6061,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d71dbfe7-2864-4329-8403-c68c3eb1498f")
-		(property "Reference" "C15"
+		(property "Reference" "C16"
 			(at 163.83 90.1699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6230,7 +6230,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "C15")
+					(reference "C16")
 					(unit 1)
 				)
 			)
@@ -6247,7 +6247,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d7c9c0b9-a6a2-45d7-a9e4-dafd7dcc5c44")
-		(property "Reference" "U7"
+		(property "Reference" "U8"
 			(at 107.188 66.294 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6436,7 +6436,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "U7")
+					(reference "U8")
 					(unit 1)
 				)
 			)
@@ -6453,7 +6453,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fd437116-add9-4b3f-83bc-d9b33870e136")
-		(property "Reference" "R12"
+		(property "Reference" "R14"
 			(at 132.334 85.09 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6620,7 +6620,7 @@
 			)
 			(project "NosClock"
 				(path "/5a46aee9-b968-477e-a4a1-4edba06163a3/977ef975-6815-4040-88d6-5a12ab150449"
-					(reference "R12")
+					(reference "R14")
 					(unit 1)
 				)
 			)

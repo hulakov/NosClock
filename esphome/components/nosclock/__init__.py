@@ -6,6 +6,8 @@ from esphome.const import CONF_ID, CONF_TIME_ID, CONF_I2C_ID
 CONF_TUBES_LIGHT = "tubes_light"
 CONF_BACKLIGHT_STRIP = "backlight_strip"
 CONF_TUBES_EN = "tubes_en"
+CONF_DOTS_PWM = "dots_pwm"
+CONF_DOTS_PWM_MIN = "dots_pwm_min"
 
 nosclock_ns = cg.esphome_ns.namespace("nosclock")
 NosController = nosclock_ns.class_("NosController", cg.PollingComponent)
@@ -19,6 +21,10 @@ CONFIG_SCHEMA = (
             cv.Required(CONF_TUBES_LIGHT): cv.use_id(light.LightState),
             cv.Required(CONF_BACKLIGHT_STRIP): cv.use_id(light.LightState),
             cv.Required(CONF_TUBES_EN): cv.use_id(output.FloatOutput),
+            # Board v3+: PWM switch on the common anode of the colon LEDs (GPIO0)
+            cv.Optional(CONF_DOTS_PWM): cv.use_id(output.FloatOutput),
+            # Shortest duty cycle the switch still passes cleanly; 100% disables PWM
+            cv.Optional(CONF_DOTS_PWM_MIN, default="3%"): cv.percentage,
         }
     )
     .extend(cv.polling_component_schema("20ms"))
@@ -42,5 +48,10 @@ async def to_code(config):
 
     tubes_en = await cg.get_variable(config[CONF_TUBES_EN])
     cg.add(var.set_tubes_en(tubes_en))
+
+    if CONF_DOTS_PWM in config:
+        dots_pwm = await cg.get_variable(config[CONF_DOTS_PWM])
+        cg.add(var.set_dots_pwm(dots_pwm))
+    cg.add(var.set_dots_pwm_min(config[CONF_DOTS_PWM_MIN]))
 
 

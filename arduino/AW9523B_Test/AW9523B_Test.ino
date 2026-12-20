@@ -14,14 +14,23 @@
 // Arduino IDE settings (ESP32 core):
 //   Board: "ESP32C3 Dev Module", USB CDC On Boot: "Enabled"
 //
+// Board v3+: the common anode goes through a PWM switch (Q1/Q2) driven by GPIO0.
+// GPIO0 low = LEDs off. The sketch starts with 100 % duty (switch always on).
+// With JP1 (PWM_BYPASS) bridged the anodes are on +5V directly and GPIO0 does nothing.
+//
 // Auto test: one LED at a time runs D701..D704 in red, then green, then blue.
-// Serial monitor (115200): send a number 0..100 to set brightness in percent.
+// Serial monitor (115200):
+//   0..100   AW9523B brightness in percent
+//   p0..p100 anode PWM duty in percent, decimals allowed (e.g. p2.5), 5 kHz
 
 #include <Wire.h>
 
 constexpr int SDA_PIN = 8;
 constexpr int SCL_PIN = 9;
 constexpr int RSTN_PIN = 3;  // AW9523B RSTN, board v3.0+
+constexpr int PWM_PIN = 0;  // anode PWM switch, board v3+
+constexpr uint32_t PWM_FREQ = 5000;
+constexpr uint8_t PWM_BITS = 13;  // 5 kHz x 2^13 fits the 80 MHz LEDC clock
 constexpr uint8_t AW9523_ADDR = 0x5B;  // AD0 = AD1 = VCC: outputs come up high / Hi-Z, LEDs off
 
 constexpr uint8_t REG_ID = 0x10;        // reads 0x23
@@ -43,6 +52,7 @@ const uint8_t REG_B[NUM_LEDS] = {0x28, 0x2B, 0x21, 0x2F};
 constexpr uint32_t STEP_MS = 400;
 
 int brightness_percent = 100;
+float pwm_percent = 100.0f;
 bool aw_ok = false;
 
 bool write_reg(uint8_t reg, uint8_t value)
@@ -115,6 +125,12 @@ bool check_id()
     return id == 0x23;
 }
 
+void set_pwm(float percent)
+{
+    pwm_percent = percent;
+    ledcWrite(PWM_PIN, (uint32_t)lroundf(percent / 100.0f * ((1u << PWM_BITS) - 1)));
+}
+
 uint8_t level()
 {
     return map(brightness_percent, 0, 100, 0, 255);
@@ -132,7 +148,20 @@ void poll_serial()
             continue;
         }
         line.trim();
-        if (line.length() > 0)
+        if (line.startsWith("p"))
+        {
+            float value = line.substring(1).toFloat();
+            if (value >= 0.0f && value <= 100.0f)
+            {
+                set_pwm(value);
+                Serial.printf("Anode PWM %.2f%%\n", pwm_percent);
+            }
+            else
+            {
+                Serial.printf("Expected PWM duty p0..p100, got: %s\n", line.c_str());
+            }
+        }
+        else if (line.length() > 0)
         {
             int value = line.toInt();
             if (value >= 0 && value <= 100 && (value != 0 || line == "0"))
@@ -156,10 +185,14 @@ void setup()
     Serial.begin(115200);
     Wire.begin(SDA_PIN, SCL_PIN);
 
-    // Board v3.0+: RSTN is driven by GPIO3 (R701 pulls it to GND) - release the reset.
+    // Board v3.0+: RSTN is driven by GPIO3 (R4 pulls it to GND) - release the reset.
     // On older boards GPIO3 is not connected and this does nothing.
     pinMode(RSTN_PIN, OUTPUT);
     digitalWrite(RSTN_PIN, HIGH);
+
+    // Board v3+: anode PWM switch, 100 % = always on. Harmless on older boards.
+    ledcAttach(PWM_PIN, PWM_FREQ, PWM_BITS);
+    set_pwm(100.0f);
 
     uint32_t t0 = millis();
     aw_ok = wait_and_configure_aw9523(3000);
@@ -181,7 +214,7 @@ void setup()
         aw_ok = false;
         return;
     }
-    Serial.println("AW9523B OK. Send 0..100 to set brightness (%)");
+    Serial.println("AW9523B OK. Send 0..100 to set brightness (%), p0..p100 for the anode PWM duty (%)");
 }
 
 void loop()

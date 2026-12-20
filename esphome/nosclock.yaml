@@ -31,6 +31,9 @@ nosclock:
   tubes_light: tubes_light
   backlight_strip: backlight_strip
   tubes_en: tubes_en
+  dots_pwm: dots_pwm
+  # Shortest duty cycle the anode switch passes cleanly; 100% disables PWM (GPIO0 held high)
+  dots_pwm_min: 3%
   update_interval: 20ms
 
 # Enable logging
@@ -97,6 +100,12 @@ output:
     pin: GPIO6
     id: tubes_en
     frequency: 1000Hz
+
+  # Colon dots: PWM switch on the common LED anode (Q1/Q2), board v3+
+  - platform: ledc
+    pin: GPIO0
+    id: dots_pwm
+    frequency: 5000Hz
 
   - platform: template
     id: virtual_tubes_out
@@ -173,26 +182,16 @@ sensor:
 binary_sensor:
   - platform: gpio
     pin:
-      number: GPIO0
+      number: GPIO1
       mode: INPUT_PULLUP
       inverted: true
-    name: "Button 1"
+    name: "Button"
     id: clock_button
     filters:
       - delayed_on_off: 20ms
     on_press:
       - lambda: |-
           nosclock_controller->toggle_clock();
-
-  - platform: gpio
-    pin:
-      number: GPIO1
-      mode: INPUT_PULLUP
-      inverted: true
-    name: "Button 2"
-    id: clock_button_2
-    filters:
-      - delayed_on_off: 20ms
 
   - platform: template
     name: "High CO2 Alert"

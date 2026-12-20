@@ -30,6 +30,10 @@ static constexpr float DOTS_G_MAX_RAW = 4.0f;
 static constexpr float DOTS_B_MIN_RAW = 1.0f;
 static constexpr float DOTS_B_MAX_RAW = 7.0f;
 
+// With the anode PWM switch (board v3+): lowest brightness relative to 100%.
+// Below the switch's minimum duty cycle the AW9523B current is scaled down too.
+static constexpr float DOTS_PWM_MIN_BRIGHTNESS = 0.005f;
+
 class NosController : public esphome::PollingComponent {
  public:
    NosController() : esphome::PollingComponent(20) {}
@@ -43,6 +47,8 @@ class NosController : public esphome::PollingComponent {
    void set_tubes_light(esphome::light::LightState *light) { m_tubes_light = light; }
    void set_backlight_strip(esphome::light::LightState *strip) { m_backlight_strip = strip; }
    void set_tubes_en(esphome::output::FloatOutput *out) { m_tubes_en = out; }
+   void set_dots_pwm(esphome::output::FloatOutput *out) { m_dots_pwm = out; }
+   void set_dots_pwm_min(float duty) { m_dots_pwm_min = duty; }
 
    void set_clock_enabled(bool enabled) { m_clock_enabled = enabled; }
    bool is_clock_enabled() const { return m_clock_enabled; }
@@ -53,12 +59,16 @@ class NosController : public esphome::PollingComponent {
    INosEffect &resolve_effect(const std::string &effect_name);
    void update_backlight(esphome::light::AddressableLight *addressable, esphome::light::LightColorValues color_values, esphome::ESPTime time_now, INosEffect &active_effect);
    void update_dots(esphome::light::LightColorValues dots_color_values, esphome::ESPTime time_now, INosEffect &active_effect);
+   void set_dots_pwm_duty(float duty);
 
    esphome::i2c::I2CBus *m_i2c_bus = nullptr;
    esphome::time::RealTimeClock *m_time = nullptr;
    esphome::light::LightState *m_tubes_light = nullptr;
    esphome::light::LightState *m_backlight_strip = nullptr;
    esphome::output::FloatOutput *m_tubes_en = nullptr;
+   esphome::output::FloatOutput *m_dots_pwm = nullptr;
+   float m_dots_pwm_min{0.03f};
+   float m_dots_pwm_duty{-1.0f};
 
    NosTubes m_nos_tubes;
    Aw9523 m_aw9523;

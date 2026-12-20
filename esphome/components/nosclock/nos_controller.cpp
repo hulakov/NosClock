@@ -1,5 +1,6 @@
 #include "nos_controller.h"
 #include "esphome/core/log.h"
+#include <algorithm>
 #include <cmath>
 
 namespace nosclock {
@@ -85,6 +86,7 @@ void NosController::update_dots(esphome::light::LightColorValues dots_color_valu
     for (size_t i = 0; i < dots.size(); i++) {
       m_aw9523.set_dot_color(i, esphome::Color(0, 0, 0));
     }
+    set_dots_pwm_duty(0.0f);
     return;
   }
 
@@ -98,6 +100,27 @@ void NosController::update_dots(esphome::light::LightColorValues dots_color_valu
 
   dots = active_effect.apply_dots(time_now, pure_user_color);
 
+  if (m_dots_pwm != nullptr) {
+    // Board v3+: the anode switch dims all dots together, the AW9523B sets the colour.
+    // Down to the minimum duty cycle only the PWM changes; below it the AW9523B current
+    // is scaled down as well.
+    float level = DOTS_PWM_MIN_BRIGHTNESS + user_brightness * (1.0f - DOTS_PWM_MIN_BRIGHTNESS);
+    float duty = std::max(level, m_dots_pwm_min);
+    float aw_scale = level / duty;
+    set_dots_pwm_duty(duty);
+
+    auto to_raw = [aw_scale](float norm, float max_raw) -> uint8_t {
+      if (norm <= 0.001f) return 0;
+      return (uint8_t) std::max(1.0f, std::round(norm * aw_scale * max_raw));
+    };
+    for (size_t i = 0; i < dots.size(); i++) {
+      m_aw9523.set_dot_color(i, esphome::Color(to_raw(dots[i].r, DOTS_R_MAX_RAW),
+                                               to_raw(dots[i].g, DOTS_G_MAX_RAW),
+                                               to_raw(dots[i].b, DOTS_B_MAX_RAW)));
+    }
+    return;
+  }
+
   for (size_t i = 0; i < dots.size(); i++) {
     float r_norm = dots[i].r * user_brightness;
     float g_norm = dots[i].g * user_brightness;
@@ -110,6 +133,12 @@ void NosController::update_dots(esphome::light::LightColorValues dots_color_valu
     esphome::Color final_dot_color(r_out, g_out, b_out);
     m_aw9523.set_dot_color(i, final_dot_color);
   }
+}
+
+void NosController::set_dots_pwm_duty(float duty) {
+  if (m_dots_pwm == nullptr || duty == m_dots_pwm_duty) return;
+  m_dots_pwm->set_level(duty);
+  m_dots_pwm_duty = duty;
 }
 
 void NosController::update() {

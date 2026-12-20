@@ -1,7 +1,7 @@
-// First bring-up test for NosClock v3: the ESP32-C3 runs, the status LED blinks, the buttons work.
+// First bring-up test for NosClock v3: the ESP32-C3 runs, the status LED blinks, the button works.
 //
 // Status LED: +3V3 -> R10 1K -> D5 -> GPIO4 (active LOW, GPIO4 also goes to test point TP_10)
-// Buttons:    SW1 = GPIO1 (BUTTON1), SW2 = GPIO0 (BUTTON2), to GND, internal pull-ups
+// Button:     SW1 = GPIO1 (BUTTON), to GND, internal pull-up
 //
 // Runs from USB alone: solder JP1 (USB_5V) and keep JP3 open, no 12V needed.
 //
@@ -9,11 +9,10 @@
 //   Board: "ESP32C3 Dev Module", USB CDC On Boot: "Enabled"
 //
 // Serial monitor (115200): prints the chip info once, then "alive" every second and each button press.
-// Holding a button makes the LED blink fast.
+// Holding the button makes the LED blink fast.
 
 constexpr int LED_PIN = 4;
-constexpr int BUTTON1_PIN = 1;
-constexpr int BUTTON2_PIN = 0;
+constexpr int BUTTON_PIN = 1;
 
 constexpr uint32_t SLOW_MS = 500;
 constexpr uint32_t FAST_MS = 100;
@@ -33,8 +32,7 @@ struct Button
 };
 
 Button buttons[] = {
-    {"SW1 (GPIO1)", BUTTON1_PIN, false, 0},
-    {"SW2 (GPIO0)", BUTTON2_PIN, false, 0},
+    {"SW1 (GPIO1)", BUTTON_PIN, false, 0},
 };
 
 bool any_pressed()

@@ -7,7 +7,7 @@ namespace nosclock {
 
 static const char *const TAG = "nosclock.aw9523";
 
-// Since board v3.0 the AW9523B RSTN pin is driven by GPIO3 and pulled to GND by R5,
+// Since board v3.0 the AW9523B RSTN pin is driven by GPIO3 and pulled to GND by R4,
 // so the chip stays in reset until firmware releases it.
 // On older boards GPIO3 is not connected and driving it is harmless.
 static constexpr gpio_num_t RSTN_PIN = GPIO_NUM_3;
